@@ -1,0 +1,72 @@
+{
+  "leg_tag": "SIDECAR_LIVE_02_NEG",
+  "slot": "C27A10_BA_S150_D200_L2_A1",
+  "joint_archive": "20261204T052057Z_831905",
+  "pi_boot": "310ad016-c04f-43c3-b14d-99d839f035bc",
+  "esp_boot": "75a6a5aff0262a40",
+  "n_live_releases": 168,
+  "live_receipt_validation_passed": false,
+  "late_count": 3,
+  "missing_count": 0,
+  "violation_count": 4,
+  "violations": [
+    "k=0: live timestamp order/deadline breach (107149275014252, 107149524995340, 107149529609893, 107149475014252)",
+    "k=157: live timestamp order/deadline breach (107180675014252, 107180843511918, 107181079619391, 107180875014252)",
+    "k=158: live timestamp order/deadline breach (107180875014252, 107181096202364, 107181099642164, 107181075014252)",
+    "k=165: ingress_watermark_ns < cutoff_ns"
+  ],
+  "max_abs_y_live_vs_offline_mm": 0.0,
+  "max_abs_w_live_vs_offline_mm": 0.0,
+  "states_identical": false,
+  "reasons_identical": false,
+  "y_live_final_mm": -200.10677042042494,
+  "w_live_final_mm": -200.11094206300172,
+  "false_comp_final_mm": 0.004171642576778822,
+  "false_comp_max_mm": 0.00852340718938649,
+  "qc_laser_mm": 199.6,
+  "qc_encoder_mm": -198.737697,
+  "plc_v2_mismatches": 0,
+  "latch_fraction_all": 0.11904761904761904,
+  "e2e_publish_ms": {
+    "p50": 50.3071145,
+    "p95": 170.351873,
+    "p99": 234.51726257000036,
+    "max": 404.605139,
+    "mean": 75.96773676785713
+  },
+  "e2e_compute_ms": {
+    "p50": 45.123036,
+    "p95": 166.65356565000002,
+    "p99": 190.77000212000056,
+    "max": 249.981088,
+    "mean": 69.27881261309524
+  },
+  "ingress_wait_ms": {
+    "p50": 30.5084,
+    "p95": 150.7733,
+    "p99": 160.7988,
+    "max": 207.2955,
+    "mean": 55.088
+  },
+  "pure_compute_us": {
+    "p50": 14469.4245,
+    "p95": 17495.3132,
+    "p99": 27286.4938,
+    "max": 106211.888,
+    "mean": 14190.7658
+  },
+  "c3_interlock_us": {
+    "p50": 4538.916,
+    "p95": 5365.1756,
+    "p99": 6132.5087,
+    "max": 11998.642,
+    "mean": 4081.1793
+  },
+  "publish_fsync_io_us": {
+    "p50": 5365.945,
+    "p95": 8557.7079,
+    "p99": 11708.0363,
+    "max": 236464.873,
+    "mean": 7025.2718
+  }
+}

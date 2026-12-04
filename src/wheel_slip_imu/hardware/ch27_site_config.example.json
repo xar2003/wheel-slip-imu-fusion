@@ -1,0 +1,95 @@
+{
+  "schema_version": "ch27_site_config_v1",
+  "site_id": "lab_horizontal_stage_ch27_example",
+  "site_notes": "TEMPLATE ONLY. Copy to ch27_site_config.json on Raspberry Pi, measure actual home_laser_mm at active DI8 home switch, fill in gauge/calibration metadata, and set home_laser_verified_for_current_install=true before any motion.",
+  "geometry": {
+    "home_laser_mm": 1971.9,
+    "home_laser_verified_for_current_install": false,
+    "laser_sign": -1,
+    "outer_limit_mm": 300.0,
+    "target_clamp_mm": 300.0,
+    "mm_per_turn": 49.791026702850466,
+    "counts_per_rev": 131072,
+    "ptp_units_per_rev": 10000,
+    "long_span_ptp": 62260,
+    "max_stroke_ptp": 124520,
+    "setup_rpm": 150,
+    "acc_raw": 4000,
+    "dec_raw": 6000
+  },
+  "serial": {
+    "serial_device": "/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0",
+    "baud": 57600,
+    "station": 1,
+    "usb_vid": "0x1a86",
+    "usb_pid": "0x7523",
+    "timeout_s": 0.12,
+    "write_timeout_s": 0.12
+  },
+  "plc": {
+    "host": "<PLC_ETH_IP>1",
+    "port": 443,
+    "ca_cert_path": "<PI_ROOT>/laser_telemetry/checks/g2-101-f309a07d.pem",
+    "credential_runtime_dir": "/run/user/{uid}/laser_telemetry/reader.json",
+    "credential_fallback_path": "/home/pi/.config/laser_telemetry/reader.json",
+    "allowed_users": [
+      "Userlaser_pi_ro",
+      "laser_pi_ro"
+    ],
+    "plc_v2_required": true,
+    "poll_hz": 10,
+    "guard_attempts": 3,
+    "guard_max_attempt_s": 2.0,
+    "stale_threshold_ms": 200.0,
+    "utc_bound_ms": 50.0,
+    "plc_rtc_to_commit_bound_ms": 10.0,
+    "pi_utc_error_bound_ms": null
+  },
+  "esp": {
+    "bind_ip": "<PI_WLAN_IP>",
+    "bind_port": 8766,
+    "receiver_script": "<PI_ROOT>/servo_api/pi_grid074_20261202/host074/receiver.py",
+    "required_firmware": "0.7.4",
+    "min_board_capacity": 73728,
+    "collector_max_s": 70,
+    "record_rate_nominal_hz": 900,
+    "record_rate_conservative_hz": 910
+  },
+  "timing": {
+    "raw_prefix_min_s": 8.0,
+    "dispatch_wait_min_s": 8.2,
+    "dispatch_wait_max_s": 9.0,
+    "internal_rest_prefix_s": 2.6,
+    "raw_tail_min_s": 7.25,
+    "released_rest_target_s": 7.75
+  },
+  "paths": {
+    "telemetry_root": "<PI_ROOT>/laser_telemetry",
+    "datum_dir": "<PI_ROOT>/servo_api/direct_servo",
+    "calibration_path": "<PI_ROOT>/servo_api/pi_grid074_20261202/limit_io_calibration.json"
+  },
+  "policy": {
+    "retries_per_slot": 1,
+    "two_stage_mode": "unverified",
+    "allow_300rpm_requires_low_mid": true
+  },
+  "reference_gauge": {
+    "gauge_id": "TBD_REPLACE_BEFORE_SCALE_CHECK",
+    "gauge_type": "steel_rule",
+    "serial_number": "TBD",
+    "certificate_or_manufacturer_spec": "TBD",
+    "valid_until": "TBD",
+    "graduation_mm": 0.5,
+    "reading_resolution_halfwidth_mm": 0.25,
+    "manufacturer_tolerance_mm_at_200": null,
+    "manufacturer_tolerance_mm_at_600": null,
+    "thermal_coeff_ppm_per_c": 11.5,
+    "reference_temp_c": 20.0,
+    "ambient_temp_c": null,
+    "alignment_halfwidth_mm": null,
+    "parallax_halfwidth_mm": null,
+    "cosine_halfwidth_mm": null,
+    "reflector_material": "TBD (verify SICK reflective target on site)",
+    "warmup_min_required": 10
+  }
+}

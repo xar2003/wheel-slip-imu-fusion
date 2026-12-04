@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wheel-slip-imu-fusion"
+version = "2.0.0"
+description = "Causal transaction-clock wheel-inertial displacement estimation with fail-passive safety interlock for single-axis linear rail metrology."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["scipy>=1.10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

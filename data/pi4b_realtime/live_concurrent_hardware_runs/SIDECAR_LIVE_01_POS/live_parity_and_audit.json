@@ -1,0 +1,69 @@
+{
+  "leg_tag": "SIDECAR_LIVE_01_POS",
+  "slot": "C27A09_BA_S150_D200_L1_A1",
+  "joint_archive": "20261204T051932Z_e0a78e",
+  "pi_boot": "310ad016-c04f-43c3-b14d-99d839f035bc",
+  "esp_boot": "75a6a5aff0262a40",
+  "n_live_releases": 168,
+  "live_receipt_validation_passed": false,
+  "late_count": 1,
+  "missing_count": 0,
+  "violation_count": 1,
+  "violations": [
+    "k=147: live timestamp order/deadline breach (107093286230820, 107093432557638, 107093500424037, 107093486230820)"
+  ],
+  "max_abs_y_live_vs_offline_mm": 0.0,
+  "max_abs_w_live_vs_offline_mm": 0.0,
+  "states_identical": true,
+  "reasons_identical": true,
+  "y_live_final_mm": 200.12082628400077,
+  "w_live_final_mm": 200.11935714120017,
+  "false_comp_final_mm": 0.0014691428006017304,
+  "false_comp_max_mm": 0.0014691428006017304,
+  "qc_laser_mm": -199.4,
+  "qc_encoder_mm": 198.746624,
+  "plc_v2_mismatches": 0,
+  "latch_fraction_all": 0.047619047619047616,
+  "e2e_publish_ms": {
+    "p50": 47.40217,
+    "p95": 154.681231,
+    "p99": 182.03752553,
+    "max": 214.193217,
+    "mean": 68.19100819642857
+  },
+  "e2e_compute_ms": {
+    "p50": 42.150266,
+    "p95": 146.23162885,
+    "p99": 160.13755466000023,
+    "max": 174.516535,
+    "mean": 62.05195060714286
+  },
+  "ingress_wait_ms": {
+    "p50": 26.9613,
+    "p95": 129.3906,
+    "p99": 145.7517,
+    "max": 160.1287,
+    "mean": 46.5711
+  },
+  "pure_compute_us": {
+    "p50": 14932.6185,
+    "p95": 17628.3605,
+    "p99": 29251.7809,
+    "max": 56859.182,
+    "mean": 15480.8853
+  },
+  "c3_interlock_us": {
+    "p50": 4782.161,
+    "p95": 5689.3419,
+    "p99": 6580.6133,
+    "max": 14913.378,
+    "mean": 4774.3239
+  },
+  "publish_fsync_io_us": {
+    "p50": 5824.4635,
+    "p95": 8992.959,
+    "p99": 23951.1651,
+    "max": 68221.448,
+    "mean": 6496.9567
+  }
+}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Wheel-Slip-IMU-Fusion: Causal Transaction-Clock Wheel-Inertial Displacement Estimation with Fail-Passive Safety Interlock"
+message: "If you use this code, frozen models, or benchmark data, please cite this repository."
+type: software
+authors:
+  - family-names: Shi
+    given-names: Xinrui
+repository-code: "https://github.com/xar2003/wheel-slip-imu-fusion"
+license: MIT
+version: "2.0.0"
+date-released: "2026-12-04"
+keywords:
+  - wheel-inertial fusion
+  - wheel slip estimation
+  - displacement metrology
+  - asynchronous telemetry
+  - fail-passive safety interlock
+  - IMU sensor fusion

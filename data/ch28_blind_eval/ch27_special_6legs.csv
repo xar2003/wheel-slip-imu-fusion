@@ -1,0 +1,7 @@
+order,slot,cohort,waveform_id,pair,leg,planned_encoder_direction,v1_rpm,v2_rpm,hold_stage,hold_target_rpm,hold_target_s,planned_hold_s,total_distance_mm,switch_distance_mm,encoder_start_offset_from_center_mm,encoder_target_offset_from_center_mm,laser_start_offset_from_center_mm,laser_target_offset_from_center_mm,acc_raw,dec_raw,capture_seconds,minimum_raw_prefix_s,minimum_stop_tail_s,platform_abs_tol_rpm,platform_rel_tol,platform_min_hold_s,platform_min_releases
+1,C27S01_HD_POS_L1,ch27_special_6,HD,SP_HD,1,1,300,100,stage2,100,0.6,1.012,520.0,212.0,-260.0,260.0,260.0,-260.0,4000,6000,35,8.0,7.25,5.0,0.1,0.4,2
+2,C27S02_HD_NEG_L2,ch27_special_6,HD,SP_HD,2,-1,300,100,stage2,100,0.6,1.012,520.0,212.0,260.0,-260.0,-260.0,260.0,4000,6000,35,8.0,7.25,5.0,0.1,0.4,2
+3,C27S03_HX_POS_L1,ch27_special_6,HX,SP_HX,1,1,300,40,stage2,40,1.0,1.535,500.0,225.0,-250.0,250.0,250.0,-250.0,4000,6000,35,8.0,7.25,5.0,0.1,0.4,2
+4,C27S04_HX_NEG_L2,ch27_special_6,HX,SP_HX,2,-1,300,40,stage2,40,1.0,1.535,500.0,225.0,250.0,-250.0,-250.0,250.0,4000,6000,35,8.0,7.25,5.0,0.1,0.4,2
+5,C27S05_HA_POS_L1,ch27_special_6,HA,SP_HA,1,1,120,300,stage1,120,0.6,0.814,540.0,105.0,-270.0,270.0,270.0,-270.0,4000,6000,35,8.0,7.25,5.0,0.1,0.4,2
+6,C27S06_HA_NEG_L2,ch27_special_6,HA,SP_HA,2,-1,120,300,stage1,120,0.6,0.814,540.0,105.0,270.0,-270.0,-270.0,270.0,4000,6000,35,8.0,7.25,5.0,0.1,0.4,2

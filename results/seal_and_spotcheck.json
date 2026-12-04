@@ -1,0 +1,548 @@
+{
+  "schema_version": "ch28_e5_seal_and_spotcheck_v1",
+  "generated_at_utc": "2026-12-04T04:57:57.213176+00:00",
+  "pre_unblinding_seals": {
+    "manifests": {
+      "E1": {
+        "manifest_path": "<PROJECT_OUTPUT>/28_ch27_blind_eval\\e1_custody_and_blind_pack\\e1_manifest.json",
+        "expected_sha256": "b4e06394351a289ad10089d14dfca39ad4751b392df2713de95d17bbff4b74cc",
+        "actual_sha256": "b4e06394351a289ad10089d14dfca39ad4751b392df2713de95d17bbff4b74cc",
+        "manifest_sha256_match": true,
+        "hashed_entries_verified": 1119,
+        "entry_failures": 0,
+        "all_entries_match": true
+      },
+      "E2": {
+        "manifest_path": "<PROJECT_OUTPUT>/28_ch27_blind_eval\\e2_blind_c3_c2_interlock\\e2_manifest.json",
+        "expected_sha256": "26ad7c9ff134b72791b8a18c233aae3107dc278c89557a744006ace8d9ed0215",
+        "actual_sha256": "26ad7c9ff134b72791b8a18c233aae3107dc278c89557a744006ace8d9ed0215",
+        "manifest_sha256_match": true,
+        "hashed_entries_verified": 31,
+        "entry_failures": 0,
+        "all_entries_match": true
+      },
+      "E3": {
+        "manifest_path": "<PROJECT_OUTPUT>/28_ch27_blind_eval\\e3_blind_wheel_ag5\\e3_manifest.json",
+        "expected_sha256": "58b7c11a5f3cc3cdc77975027ce653c73d861bf779220327bdb2f2549b5b8e20",
+        "actual_sha256": "58b7c11a5f3cc3cdc77975027ce653c73d861bf779220327bdb2f2549b5b8e20",
+        "manifest_sha256_match": true,
+        "hashed_entries_verified": 15,
+        "entry_failures": 0,
+        "all_entries_match": true
+      },
+      "E4": {
+        "manifest_path": "<PROJECT_OUTPUT>/28_ch27_blind_eval\\e4_blind_physics_diag\\e4_manifest.json",
+        "expected_sha256": "ebbcc40db0ea4f6e781283127aabc36065687a63b6e17084ead82e200dd9e8f1",
+        "actual_sha256": "ebbcc40db0ea4f6e781283127aabc36065687a63b6e17084ead82e200dd9e8f1",
+        "manifest_sha256_match": true,
+        "hashed_entries_verified": 12,
+        "entry_failures": 0,
+        "all_entries_match": true
+      }
+    },
+    "total_hashed_files_verified": 1177,
+    "total_hash_failures": 0,
+    "verify_blind_isolation_exit_code": 0,
+    "verify_blind_isolation_result": {
+      "status": "PASS",
+      "blind_files_scanned": 549,
+      "blind_json_scanned": 2,
+      "blind_replays_verified": 511,
+      "blind_redteam_handles_verified": 36,
+      "total_causal_ticks_verified": 66912,
+      "sealed_files_hash_verified": 559,
+      "violation_count": 0,
+      "violations": []
+    },
+    "all_seals_passed": true
+  },
+  "independent_spotcheck_recomputation": {
+    "threshold_mm": 1e-12,
+    "replays_checked_count": 16,
+    "models_checked_per_replay": [
+      "C3_gated_b1_tuned",
+      "C3_ungated",
+      "C2_gated_b1_tuned",
+      "C2_wheel",
+      "AG5",
+      "P1_with_tilt",
+      "P3_with_tilt",
+      "P1_with_tilt_gated_b1_tuned"
+    ],
+    "replay_max_abs_diff_by_model_mm": {
+      "C3_gated_b1_tuned": 0.0,
+      "C3_ungated": 1.1368683772161603e-13,
+      "C2_gated_b1_tuned": 0.0,
+      "C2_wheel": 0.0,
+      "AG5": 0.0,
+      "P1_with_tilt": 0.0,
+      "P3_with_tilt": 0.0,
+      "P1_with_tilt_gated_b1_tuned": 0.0
+    },
+    "replay_checks": [
+      {
+        "replay_id": "R0148",
+        "slot": "C27A01_BA_S20_D50_L1",
+        "track": "formal",
+        "fault_code": "H",
+        "waveform_id": null,
+        "speed_rpm": 20.0,
+        "distance_mm": 50.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 7.105427357601002e-15,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0010",
+        "slot": "C27B28_BB_S150_D200_L2",
+        "track": "formal",
+        "fault_code": "H",
+        "waveform_id": null,
+        "speed_rpm": 150.0,
+        "distance_mm": 200.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 2.842170943040401e-14,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0028",
+        "slot": "C27A17_BA_S300_D600_L1",
+        "track": "formal",
+        "fault_code": "H",
+        "waveform_id": null,
+        "speed_rpm": 300.0,
+        "distance_mm": 600.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0002",
+        "slot": "C27A06_BA_S20_D600_L2",
+        "track": "formal",
+        "fault_code": "S0",
+        "waveform_id": null,
+        "speed_rpm": 20.0,
+        "distance_mm": 600.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0397",
+        "slot": "C27A17_BA_S300_D600_L1",
+        "track": "formal",
+        "fault_code": "S0",
+        "waveform_id": null,
+        "speed_rpm": 300.0,
+        "distance_mm": 600.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0213",
+        "slot": "C27A09_BA_S150_D200_L1",
+        "track": "formal",
+        "fault_code": "P0",
+        "waveform_id": null,
+        "speed_rpm": 150.0,
+        "distance_mm": 200.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 2.842170943040401e-14,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0145",
+        "slot": "C27A13_BA_S300_D50_L1",
+        "track": "formal",
+        "fault_code": "P0",
+        "waveform_id": null,
+        "speed_rpm": 300.0,
+        "distance_mm": 50.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 7.105427357601002e-15,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0118",
+        "slot": "C27A12_BA_S150_D600_L2",
+        "track": "formal",
+        "fault_code": "S2",
+        "waveform_id": null,
+        "speed_rpm": 150.0,
+        "distance_mm": 600.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0093",
+        "slot": "C27A15_BA_S300_D200_L1",
+        "track": "formal",
+        "fault_code": "S4",
+        "waveform_id": null,
+        "speed_rpm": 300.0,
+        "distance_mm": 200.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 2.842170943040401e-14,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0098",
+        "slot": "C27B34_BB_S20_D200_L2",
+        "track": "formal",
+        "fault_code": "S6",
+        "waveform_id": null,
+        "speed_rpm": 20.0,
+        "distance_mm": 200.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 2.842170943040401e-14,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0016",
+        "slot": "C27A18_BA_S300_D600_L2",
+        "track": "formal",
+        "fault_code": "P1",
+        "waveform_id": null,
+        "speed_rpm": 300.0,
+        "distance_mm": 600.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0004",
+        "slot": "C27A11_BA_S150_D600_L1",
+        "track": "formal",
+        "fault_code": "P3",
+        "waveform_id": null,
+        "speed_rpm": 150.0,
+        "distance_mm": 600.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0001",
+        "slot": "C27B19_BB_S300_D600_L1",
+        "track": "formal",
+        "fault_code": "P5",
+        "waveform_id": null,
+        "speed_rpm": 300.0,
+        "distance_mm": 600.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0149",
+        "slot": "C27S05_HA_POS_L1",
+        "track": "special",
+        "fault_code": "H",
+        "waveform_id": "HA",
+        "speed_rpm": 300.0,
+        "distance_mm": 540.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0174",
+        "slot": "C27S03_HX_POS_L1",
+        "track": "special",
+        "fault_code": "H",
+        "waveform_id": "HX",
+        "speed_rpm": 300.0,
+        "distance_mm": 500.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 5.684341886080802e-14,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "replay_id": "R0232",
+        "slot": "C27S02_HD_NEG_L2",
+        "track": "special",
+        "fault_code": "H",
+        "waveform_id": "HD",
+        "speed_rpm": 300.0,
+        "distance_mm": 520.0,
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0,
+          "C2_wheel": 0.0,
+          "AG5": 0.0,
+          "P1_with_tilt": 0.0,
+          "P3_with_tilt": 0.0,
+          "P1_with_tilt_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      }
+    ],
+    "redteam_cases_checked_count": 12,
+    "redteam_models_checked": [
+      "C3_gated_b1_tuned",
+      "C3_ungated",
+      "C2_gated_b1_tuned"
+    ],
+    "redteam_max_abs_diff_mm": 1.1368683772161603e-13,
+    "redteam_checks": [
+      {
+        "arch_key": "RT01__V0__shift__shift_m15",
+        "family": "shift",
+        "scenario_id": "shift_m15",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 7.105427357601002e-15,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "arch_key": "RT12__V1__shift__shift_p35",
+        "family": "shift",
+        "scenario_id": "shift_p35",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 2.842170943040401e-14,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "arch_key": "RT25__V4__shift__shift_p15",
+        "family": "shift",
+        "scenario_id": "shift_p15",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "arch_key": "RT03__V1__wireless__WIRE_SEQ",
+        "family": "wireless",
+        "scenario_id": "WIRE_SEQ",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "arch_key": "RT17__V3__wireless__WIRE_PEAK",
+        "family": "wireless",
+        "scenario_id": "WIRE_PEAK",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "arch_key": "RT30__V0__wireless__WIRE_PEAK",
+        "family": "wireless",
+        "scenario_id": "WIRE_PEAK",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 2.842170943040401e-14,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "arch_key": "RT05__V0__compound__COMP_01",
+        "family": "compound",
+        "scenario_id": "COMP_01",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 2.842170943040401e-14,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "arch_key": "RT19__V3__compound__COMP_05",
+        "family": "compound",
+        "scenario_id": "COMP_05",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "arch_key": "RT33__V4__compound__COMP_06",
+        "family": "compound",
+        "scenario_id": "COMP_06",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 5.684341886080802e-14,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "arch_key": "RT08__V2__blackout__BLK_08",
+        "family": "blackout",
+        "scenario_id": "BLK_08",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 2.842170943040401e-14,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "arch_key": "RT22__V4__blackout__BLK_14",
+        "family": "blackout",
+        "scenario_id": "BLK_14",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 2.842170943040401e-14,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      },
+      {
+        "arch_key": "RT35__V1__blackout__BLK_04",
+        "family": "blackout",
+        "scenario_id": "BLK_04",
+        "max_abs_diff_mm": {
+          "C3_gated_b1_tuned": 0.0,
+          "C3_ungated": 1.1368683772161603e-13,
+          "C2_gated_b1_tuned": 0.0
+        },
+        "all_lt_1e12": true
+      }
+    ],
+    "overall_max_abs_diff_mm": 1.1368683772161603e-13,
+    "all_spotchecks_passed_lt_1e12": true
+  }
+}

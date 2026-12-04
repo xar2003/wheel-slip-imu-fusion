@@ -1,0 +1,87 @@
+{
+  "measured_at": "2026-12-04T08:27:58+08:00",
+  "alignment_epoch": "post_alignment_v2",
+  "pi_boot": "310ad016-c04f-43c3-b14d-99d839f035bc",
+  "datum_id": "d8f8f16285ef4cf4bfd4fbb7925ed0b2",
+  "datum_encoder_counts": 805396,
+  "datum_laser_mm": 1862.2,
+  "config_sha256": "7642d0522ca170859d6c4711b17ed3a60470eceb8407b54f548874cdd9d57eed",
+  "pi_log_dirs": {
+    "step1b_and_twostage_probe": "<PI_ROOT>/servo_api/direct_servo/probe_step1b_step2_20261204_080558",
+    "pre_align_limit_survey": "<PI_ROOT>/servo_api/direct_servo/limit_survey_20261204_081351",
+    "post_align_limit_survey": "<PI_ROOT>/servo_api/direct_servo/post_align_survey_20261204_082629"
+  },
+  "two_stage_speed_probe": {
+    "scheme_a_ptp_live_p2100": {
+      "effective": false,
+      "finding": "ES3 FW 1413 accepts live write & readback of P21.00 (0x1500) during active PTP without error, but latches initial speed at PTP_FORWARD trigger."
+    },
+    "scheme_b_jog_guarded_live_p0504": {
+      "effective": true,
+      "finding": "Live write of P05.04 (0x0504) during active JOG takes effect within ~42 ms with smooth continuous transition and zero stall. Selected as primary two-stage mode for Ch.27."
+    }
+  },
+  "hard_limits": {
+    "positive_di1": {
+      "di_hex": "0xfffe",
+      "alarm_on_hit": 86,
+      "alarm_after_escape": 0,
+      "encoder_counts": 2239017,
+      "laser_mm": 1315.2
+    },
+    "negative_di2": {
+      "di_hex": "0xfffd",
+      "alarm_on_hit": 87,
+      "alarm_after_escape": 0,
+      "encoder_counts": -253272,
+      "laser_mm": 2266.7
+    },
+    "total_hard_span_laser_mm": 951.5,
+    "total_hard_span_encoder_counts": 2492289
+  },
+  "home_switch_di8": {
+    "di_hex": "0xff7f",
+    "pos_edge_encoder_counts": 828170,
+    "neg_edge_encoder_counts": 776835,
+    "flag_width_counts": 51335,
+    "flag_width_mm": 19.6,
+    "datum_encoder_counts": 805396,
+    "datum_laser_mm": 1862.2
+  },
+  "soft_limits_policy": {
+    "margin_inside_each_hard_limit_mm": 50.0,
+    "asymmetric_soft_limits_allowed": true,
+    "symmetric_formal_stroke_required": true,
+    "soft_pos_limit_laser_mm": 1365.2,
+    "soft_neg_limit_laser_mm": 2216.7,
+    "soft_pos_limit_enc": 2108092,
+    "soft_neg_limit_enc": -122347,
+    "soft_pos_rel_datum_mm": 497.5,
+    "soft_neg_rel_datum_mm": -354.3,
+    "usable_soft_span_mm": 851.5
+  },
+  "symmetric_stroke_plan": {
+    "center_laser_mm": 1790.95,
+    "d600_endpoints_laser_mm": [1490.95, 2090.95],
+    "d200_endpoints_laser_mm": [1690.95, 1890.95],
+    "d50_endpoints_laser_mm": [1765.95, 1815.95],
+    "margin_600mm_to_soft_limit_each_side_mm": 125.75,
+    "margin_600mm_to_hard_limit_each_side_mm": 175.75
+  },
+  "full_rail_linearity_8pt": {
+    "fit_mm_per_rev_vs_laser": 50.056072,
+    "pre_align_fit_mm_per_rev": 50.254103,
+    "max_abs_resid_mm": 0.7968,
+    "note": "Checkpoints 0-1 before hitting pos limit differed by ~0.8 mm from checkpoints 2-7; verify mechanical settling during WS4 G1-G5.",
+    "laser_sign": -1
+  },
+  "ws4_tape_measure": {
+    "brand_model": "HAOWEI HW-5106 PLUS",
+    "length_m": 5.0,
+    "coating": "nylon_wrap_0.14mm",
+    "graduation_mm": 1.0,
+    "accuracy_class_marked": "UNMARKED_COMMERCIAL_TAPE",
+    "zero_hook_avoided": true,
+    "reading_start_mm": 100.0
+  }
+}

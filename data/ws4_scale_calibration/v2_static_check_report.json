@@ -1,0 +1,271 @@
+{
+  "schema_version": "ch27_v2_static_check_v1",
+  "site_id": "lab_rail_post_align_20261204_option2_sym",
+  "generated_utc": "2026-12-04T01:53:27.505822+00:00",
+  "windows_required": [
+    "near",
+    "mid",
+    "far"
+  ],
+  "seconds_per_window": 65,
+  "poll_hz": 10,
+  "total_polls": 1953,
+  "total_guard_passed": 1953,
+  "total_comparable": 1953,
+  "total_mismatches": 0,
+  "total_mismatch_over_comparable": "0/1953",
+  "total_retries": 0,
+  "total_duplicate_tokens": 0,
+  "total_stale_events_gt_200ms": 0,
+  "total_regression_or_reuse_errors": 0,
+  "v1_baseline_reference": "886/1950 (136/650, 471/650, 279/650)",
+  "same_scan_gate_passed": true,
+  "utc_sync_status": "FAIL",
+  "utc_sync_passed": false,
+  "overall_passed": false,
+  "windows": {
+    "near": {
+      "dir": "<PI_ROOT>/servo_api/ch27_live_20261204/v2_static_3x65s/window_01_near",
+      "passed": true,
+      "negotiated_schema": 2,
+      "atomic_plc_snapshot_verified": true,
+      "polls": 651,
+      "guard_passed_reads": 651,
+      "guard_failed_reads": 0,
+      "three_phase_completion_rate": 1.0,
+      "comparable_reads": 651,
+      "distance_raw_mismatches": 0,
+      "mismatch_over_comparable": "0/651",
+      "retry_rate": 0.0,
+      "retries_total": 0,
+      "timeout_attempts_gt_2s": 0,
+      "token_stats": {
+        "unique_tokens": 651,
+        "duplicate_tokens": 0,
+        "stale_events_gt_threshold": 0,
+        "seq_step_min": 13,
+        "seq_step_median": 14.0,
+        "seq_step_max": 15,
+        "era_transitions": [],
+        "regression_or_reuse_error_count": 0,
+        "regression_or_reuse_errors": []
+      },
+      "poll_rtt_median_ms": 30.9693,
+      "poll_rtt_p95_ms": 64.7013,
+      "poll_rtt_max_ms": 70.025,
+      "throughput_hz": 10.006,
+      "distance_range_mm": [
+        1490.8,
+        1491.0
+      ],
+      "utc_bracketing": {
+        "status": "REVIEW_REQUIRED_WIDE_BRACKET",
+        "passed": false,
+        "utc_bound_ms": 50.0,
+        "plc_rtc_to_commit_bound_ms": 15.0,
+        "pi_utc_error_bound_ms": 5.0,
+        "bracketed_count": 38,
+        "rtc_error_rows": 0,
+        "plc_utc_rollbacks": 0,
+        "segments": {
+          "first": {
+            "count": 12,
+            "mode": "common_intersection",
+            "common_interval_ms": [
+              -34.0598,
+              52.1101
+            ],
+            "status": "REVIEW_REQUIRED_WIDE_BRACKET",
+            "passed": false
+          },
+          "middle": {
+            "count": 13,
+            "mode": "common_intersection",
+            "common_interval_ms": [
+              -34.0496,
+              51.5332
+            ],
+            "status": "REVIEW_REQUIRED_WIDE_BRACKET",
+            "passed": false
+          },
+          "last": {
+            "count": 13,
+            "mode": "common_intersection",
+            "common_interval_ms": [
+              -34.6228,
+              51.9072
+            ],
+            "status": "REVIEW_REQUIRED_WIDE_BRACKET",
+            "passed": false
+          }
+        },
+        "source": "tight_readonly_burst_3x12",
+        "raw_10hz_bracketing_status": "REVIEW_REQUIRED_WIDE_BRACKET"
+      },
+      "failure": null,
+      "window_gate_passed": true
+    },
+    "mid": {
+      "dir": "<PI_ROOT>/servo_api/ch27_live_20261204/v2_static_3x65s/window_02_mid",
+      "passed": true,
+      "negotiated_schema": 2,
+      "atomic_plc_snapshot_verified": true,
+      "polls": 651,
+      "guard_passed_reads": 651,
+      "guard_failed_reads": 0,
+      "three_phase_completion_rate": 1.0,
+      "comparable_reads": 651,
+      "distance_raw_mismatches": 0,
+      "mismatch_over_comparable": "0/651",
+      "retry_rate": 0.0,
+      "retries_total": 0,
+      "timeout_attempts_gt_2s": 0,
+      "token_stats": {
+        "unique_tokens": 651,
+        "duplicate_tokens": 0,
+        "stale_events_gt_threshold": 0,
+        "seq_step_min": 13,
+        "seq_step_median": 14.0,
+        "seq_step_max": 15,
+        "era_transitions": [],
+        "regression_or_reuse_error_count": 0,
+        "regression_or_reuse_errors": []
+      },
+      "poll_rtt_median_ms": 31.1933,
+      "poll_rtt_p95_ms": 65.1067,
+      "poll_rtt_max_ms": 69.7405,
+      "throughput_hz": 10.005,
+      "distance_range_mm": [
+        1790.8,
+        1791.1
+      ],
+      "utc_bracketing": {
+        "status": "REVIEW_REQUIRED_WIDE_BRACKET",
+        "passed": false,
+        "utc_bound_ms": 50.0,
+        "plc_rtc_to_commit_bound_ms": 15.0,
+        "pi_utc_error_bound_ms": 5.0,
+        "bracketed_count": 38,
+        "rtc_error_rows": 0,
+        "plc_utc_rollbacks": 0,
+        "segments": {
+          "first": {
+            "count": 12,
+            "mode": "common_intersection",
+            "common_interval_ms": [
+              -34.9246,
+              51.7129
+            ],
+            "status": "REVIEW_REQUIRED_WIDE_BRACKET",
+            "passed": false
+          },
+          "middle": {
+            "count": 13,
+            "mode": "common_intersection",
+            "common_interval_ms": [
+              -35.2065,
+              51.3796
+            ],
+            "status": "REVIEW_REQUIRED_WIDE_BRACKET",
+            "passed": false
+          },
+          "last": {
+            "count": 13,
+            "mode": "common_intersection",
+            "common_interval_ms": [
+              -34.6965,
+              50.0627
+            ],
+            "status": "REVIEW_REQUIRED_WIDE_BRACKET",
+            "passed": false
+          }
+        },
+        "source": "tight_readonly_burst_3x12",
+        "raw_10hz_bracketing_status": "REVIEW_REQUIRED_WIDE_BRACKET"
+      },
+      "failure": null,
+      "window_gate_passed": true
+    },
+    "far": {
+      "dir": "<PI_ROOT>/servo_api/ch27_live_20261204/v2_static_3x65s/window_03_far",
+      "passed": true,
+      "negotiated_schema": 2,
+      "atomic_plc_snapshot_verified": true,
+      "polls": 651,
+      "guard_passed_reads": 651,
+      "guard_failed_reads": 0,
+      "three_phase_completion_rate": 1.0,
+      "comparable_reads": 651,
+      "distance_raw_mismatches": 0,
+      "mismatch_over_comparable": "0/651",
+      "retry_rate": 0.0,
+      "retries_total": 0,
+      "timeout_attempts_gt_2s": 0,
+      "token_stats": {
+        "unique_tokens": 651,
+        "duplicate_tokens": 0,
+        "stale_events_gt_threshold": 0,
+        "seq_step_min": 13,
+        "seq_step_median": 14.0,
+        "seq_step_max": 15,
+        "era_transitions": [],
+        "regression_or_reuse_error_count": 0,
+        "regression_or_reuse_errors": []
+      },
+      "poll_rtt_median_ms": 31.1345,
+      "poll_rtt_p95_ms": 64.978,
+      "poll_rtt_max_ms": 69.1038,
+      "throughput_hz": 10.005,
+      "distance_range_mm": [
+        2091.5,
+        2092.0
+      ],
+      "utc_bracketing": {
+        "status": "REVIEW_REQUIRED_WIDE_BRACKET",
+        "passed": false,
+        "utc_bound_ms": 50.0,
+        "plc_rtc_to_commit_bound_ms": 15.0,
+        "pi_utc_error_bound_ms": 5.0,
+        "bracketed_count": 38,
+        "rtc_error_rows": 0,
+        "plc_utc_rollbacks": 0,
+        "segments": {
+          "first": {
+            "count": 12,
+            "mode": "common_intersection",
+            "common_interval_ms": [
+              -35.2156,
+              53.6045
+            ],
+            "status": "REVIEW_REQUIRED_WIDE_BRACKET",
+            "passed": false
+          },
+          "middle": {
+            "count": 13,
+            "mode": "common_intersection",
+            "common_interval_ms": [
+              -33.4062,
+              51.1799
+            ],
+            "status": "REVIEW_REQUIRED_WIDE_BRACKET",
+            "passed": false
+          },
+          "last": {
+            "count": 13,
+            "mode": "common_intersection",
+            "common_interval_ms": [
+              -34.1389,
+              49.4502
+            ],
+            "status": "PASS",
+            "passed": true
+          }
+        },
+        "source": "tight_readonly_burst_3x12",
+        "raw_10hz_bracketing_status": "REVIEW_REQUIRED_WIDE_BRACKET"
+      },
+      "failure": null,
+      "window_gate_passed": true
+    }
+  }
+}

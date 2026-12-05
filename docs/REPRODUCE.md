@@ -1,6 +1,8 @@
-# Reproduction & Verification Guide
+# Reproduction & Verification Guide (`Exp-4` – `Exp-7`)
 
-All tables, paired bootstrap confidence intervals, independent static scale sensitivity metrics, and causal invariants reported in the manuscript can be reproduced deterministically on any standard CPU workstation using **only `numpy` and `pandas`** (zero PyTorch / zero GPU dependency).
+All primary tables, all 16 paired round-trip cluster-bootstrap confidence intervals, both static scale sensitivity evaluations (independent Class-II steel-tape `50.03245 mm/rev` and preregistered static laser `50.04839 mm/rev`), and causal invariants can be reproduced deterministically on any standard CPU workstation using **only `numpy` and `pandas`** (zero PyTorch / zero GPU dependency; `scipy` is needed only for optional M3DGR quaternion scoring in `Exp-7`).
+
+---
 
 ## 1. Environment Setup
 
@@ -8,66 +10,60 @@ All tables, paired bootstrap confidence intervals, independent static scale sens
 git clone https://github.com/xar2003/wheel-slip-imu-fusion.git
 cd wheel-slip-imu-fusion
 python -m venv .venv
-# Linux / macOS:
-source .venv/bin/activate
-# Windows PowerShell:
-# .\.venv\Scripts\Activate.ps1
+# Linux / macOS: source .venv/bin/activate
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-For strict deterministic floating-point parity across x86_64 and ARM64 platforms, run with single-threaded BLAS (`OMP_NUM_THREADS=1`, `MKL_THREADING_LAYER=SEQUENTIAL`, already enforced inside the scripts).
+Single-threaded deterministic BLAS (`OMP_NUM_THREADS=1`, `MKL_THREADING_LAYER=SEQUENTIAL`) is enforced automatically inside all verification scripts.
 
 ## 2. Integrity, Privacy & Causal Unit Tests
-
-Run the pre-release integrity verifier and unit test suite:
 
 ```bash
 python -B scripts/verify_repo_integrity.py
 ```
 
-This checks:
+Verifies:
 1. Repository hygiene (zero `__pycache__`, zero temporary files, zero files > 50 MB).
-2. Governance & privacy boundaries (zero workstation paths, private LAN IPs, credentials, or excluded holdout splits).
-3. Unit tests (`tests/test_causal_invariants.py`):
-   - **Strict prefix causality**: perturbing inputs for `t > t0` produces bit-identical (`0.0 mm` diff) outputs for all `t <= t0` in both `C3_gated_b1_tuned` and `C3_ungated`.
-   - **Interlock fail-passive guarantee**: out-of-envelope clock shifts (`|Δt| > 15 ms`) and sensor blackouts force deterministic latching to wheel output (`y == w`).
-   - **Sidecar bundle parity**: `weights/sidecar/c3_frozen_bundle.json` matches the 5-member `weights/C3/C3_*.json` ensemble to machine precision.
+2. Governance & privacy boundaries (zero local workstation paths, private LAN IPs, credentials, or excluded holdout splits).
+3. Unit tests (`tests/test_causal_invariants.py`): prefix causality (`0.0 mm` future-perturbation invariance), zero-IMU invariance/degeneration, `FP-Guard` 20-field receipt & fail-passive latch invariants, and `115.7 kB` sidecar bundle parity.
 
-## 3. Reproducing the Ch.28 Prospective Blind Evaluation
-
-### 3.1 Quick Reproduction (7 Headline Models, ~1.5 min)
+## 3. Reproducing `Exp-4` (Prospective Blind Post-Realignment Benchmark)
 
 ```bash
-python -B scripts/reproduce_ch28_evaluation.py
+# Quick reproduction (7 headline models, ~1.5 min)
+python -B scripts/reproduce_exp4_blind_benchmark.py
+
+# Complete 17-model reproduction + all 16 paired bootstrap CIs + dual-scale sensitivity (~4.5 min)
+python -B scripts/reproduce_exp4_blind_benchmark.py --all-17 --out reproduced_outputs/
 ```
 
-Evaluates `C3_gated_b1_tuned`, `C3_ungated`, `C3_gated_spec_v1`, `C2_gated_b1_tuned`, `Wheel`, `C2_wheel`, and `AG5` on all `511` shuffled blind replays (`data/ch28_blind_eval/blind_inputs/replays/R0001..R0511.npz`) and asserts:
-- Maximum absolute discrepancy against `results/mst_main_summary_table.csv` is **`< 1e-11 mm`** across every column.
-- Exact 18-round-trip-cluster × 5,000 paired bootstrap 95% confidence intervals (`seed = 83`).
-- Prespecified independent static WS4 scale sensitivity (`50.04839 mm/rev`, zero motion fitting): `Wheel = 0.1239 / 0.4369 mm`, `C3_gated_b1_tuned = 0.1272 / 0.4359 mm`.
+Verifies:
+- Maximum absolute discrepancy vs. `results/exp4_main_summary_table.csv` is **< 1e-11 mm** across every column (observed: `7.105e-15 mm`).
+- Exact paired round-trip cluster-bootstrap 95% CIs (`5,000` draws, `seed = 83`) across all comparators (matching `results/exp4_bootstrap_paired_ci.csv`).
+- **Dual-scale healthy sensitivity** on all 36 formal legs:
+  - Independent Class-II steel-tape scale (`50.03245 mm/rev`): `PG-WIF + FP-Guard` = `0.1208 / 0.3034 mm`, `Wheel-Only` = `0.1173 / 0.3004 mm`.
+  - Preregistered static laser scale (`50.04839 mm/rev`): `PG-WIF + FP-Guard` = `0.1272 / 0.4359 mm`, `Wheel-Only` = `0.1239 / 0.4369 mm`.
 
-### 3.2 Full 17-Model Reproduction (~4.5 min)
+## 4. Reproducing `Exp-7` (M3DGR Cross-Platform Replay & 6-Axis Gravity Diagnostic)
+
+Pre-sealed frozen predictions, 125-window scores, calibration JSONs, and summaries are included directly under `results/exp7_m3dgr/` for immediate audit. To re-run from extracted M3DGR sensor `.npz` files and official optical motion-capture `.txt` ground truth ([sjtuyinjie/M3DGR](https://github.com/sjtuyinjie/M3DGR)):
 
 ```bash
-python -B scripts/reproduce_ch28_evaluation.py --all-17 --out reproduced_outputs/
+python -B scripts/exp7_m3dgr/01_run_frozen_m3dgr_replay.py --sensors-dir /path/to/m3dgr_sensors --out-dir reproduced_outputs/exp7
+python -B scripts/exp7_m3dgr/02_score_m3dgr_blind.py --mocap-dir /path/to/m3dgr_mocap --pred-dir reproduced_outputs/exp7/sealed_predictions --out-dir reproduced_outputs/exp7
+python -B scripts/exp7_m3dgr/03_test_6axis_gravity_front_end.py --sensors-dir /path/to/m3dgr_sensors --mocap-dir /path/to/m3dgr_mocap --out-dir reproduced_outputs/exp7
 ```
 
-Reproduces all 17 frozen models (including `P1/P2/P3` with and without tilt and gated variants `P1_with_tilt_gated_b1_tuned`, `P3_with_tilt_gated_b1_tuned`) and writes `reproduced_summary_table.csv` and `reproduction_report.json` to `reproduced_outputs/` (git-ignored).
-
-### 3.3 Custom Model Subset
-
-```bash
-python -B scripts/reproduce_ch28_evaluation.py --models C3_gated_b1_tuned,C2_gated_b1_tuned,Wheel
-```
-
-## 4. Auditing Published Artifacts Directly
+## 5. Published Result Tables & Audits
 
 | Artifact | Path | Description |
 | :--- | :--- | :--- |
-| Main 17-Model Table | `results/mst_main_summary_table.csv` | Complete `H`, `S0`, `P0`, `S1–S6`, `P1–P5`, `300 rpm P1–P5`, `NT_all11`, `all13`, and 6-leg real two-stage metrics |
-| Paired Bootstrap CIs | `results/bootstrap_paired_ci.csv` | 18-cluster × 5,000 paired bootstrap CIs for `C3_gated_b1_tuned` vs. all comparators |
-| WS4 Static Scale Sensitivity | `results/scale_sensitivity_ws4.csv` | Frozen B1 (`50.1355 mm/rev`) vs. independent static WS4 (`50.04839 mm/rev`) |
-| Red-Team Stress Audit | `results/redteam_breach_audit.json` | Full 26,136-run breakdown across 5 suites (wireless, compound, blackout, shifts) |
-| Real Two-Stage Breakdown | `results/special6_two_stage_summary.csv` | Per-leg breakdown of `HD±`, `HX±`, `HA±` + `C27S02_A1` sensitivity |
-| Custody & Seal Audit | `results/custody_audit.json`, `results/seal_and_spotcheck.json` | Boot IDs, PLC V2 `0/40,081` mismatch proof, SHA-256 verification & spot checks |
-| ARM64 & Live Sidecar | `data/pi4b_realtime/` | `5–200 Hz` Pi 4B pure-NumPy benchmark & 336 real concurrent hardware receipts |
+| Main 17-Model Table (`Exp-4`) | `results/exp4_main_summary_table.csv` | Complete `H`, `S0`, `P0`, `S1–S6`, `P1–P5`, `300 rpm P1–P5`, `F_NT`, `F_all`, and `D_2stg` metrics (510 primary replays) |
+| Full 16-Comparator Bootstrap (`Exp-4`) | `results/exp4_bootstrap_paired_ci.csv` | 18 pairings × 13 strata (all 11 external + 5 internal vs. `PG_WIF_FP_Guard`, 5,000 draws, `seed = 83`) |
+| Dual-Scale Sensitivity (`Exp-3/4`) | `results/exp4_scale_sensitivity_tape.csv` | Frozen `50.13551` vs. static laser `50.04839` vs. independent steel-tape `50.03245 mm/rev` |
+| Physical Two-Stage Breakdown (`Exp-4`) | `results/exp4_two_stage_6legs_summary.csv` | Per-leg breakdown of primary 6 `D_2stg` maneuvers plus sensitivity attempt `R0205` |
+| Adversarial Stress Audit (`Exp-5`) | `results/exp5_stress_breach_audit.json`, `results/exp5_stress_summary.csv` | Full 26,136-run breakdown across 5 telemetry/fault suites |
+| Custody & Seal Audit | `results/custody_audit.json`, `results/seal_and_spotcheck.json`, `results/exp4_verdict.json` | Boot IDs, Atomic Laser 0/40,081 mismatch proof, SHA-256 verification & spot checks |
+| ARM64 & Live Sidecar (`Exp-6`) | `data/exp6_arm64_realtime_verification/` | 5–200 Hz Raspberry Pi 4B pure-NumPy benchmark & 336 concurrent live receipts |
+| M3DGR Cross-Platform (`Exp-7`) | `results/exp7_m3dgr/` | Sealed frozen predictions (`Exp-7a` & `Exp-7b`), 125-window CSV, summaries & manifest |

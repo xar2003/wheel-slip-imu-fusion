@@ -1,30 +1,31 @@
-# Experimental Dataset Timeline & Provenance
+# Experimental Dataset Timeline & Provenance (`Exp-1`–`Exp-7`)
 
-To provide full transparency from initial sensor characterization to final prospective blind evaluation, all experimental data are organized chronologically across **8 stages** rather than compressed into a single opaque train/test split.
+All laboratory experimental data are archived on Zenodo at **[doi:10.5281/zenodo.24855169](https://doi.org/10.5281/zenodo.24855169)** and organized chronologically across **9 stages** aligned with `Exp-1` through `Exp-7` (see [NOMENCLATURE.md](NOMENCLATURE.md)).
 
 ## Two-Tier Public Release Structure
 
-- **Tier 1 — Inline in this GitHub Repository (`~34.6 MB` under `data/`, max file `0.57 MB`)**:
-  Contains all preprocessed causal inputs required to reproduce every table, bootstrap confidence interval, scale sensitivity analysis, and ARM64 compute profile in the manuscript directly after `git clone`.
-- **Tier 2 — Standalone Full Dataset Release (`Wheel_Slip_IMU_Fusion_Public_Dataset_v1`, `1,514` files, `312.16 MB`, `SHA256SUMS.json`)**:
-  Contains all 8 chronological stages in full fidelity, including the `238.63 MB` lossless raw wire-log tarball (`ch27_live_20261204_bundle.tar.gz`), 10 overhead steel-tape macro verification photos, Ch.25 processed three-source metrology tables, and the Siemens TIA Portal V2 PLC reference project.
+- **Tier 1 — Inline in this GitHub Repository (~35 MB under `data/` & `results/`)**:
+  Contains all preprocessed causal inputs, frozen weights, authoritative tables, and sealed `Exp-7` predictions required to verify every table, bootstrap confidence interval, dual-scale sensitivity analysis, and ARM64 compute profile immediately after `git clone`.
+- **Tier 2 — Standalone Full Dataset Archive on Zenodo ([doi:10.5281/zenodo.24855169](https://doi.org/10.5281/zenodo.24855169))**:
+  Contains all chronological stages in full fidelity, including the 238.63 MB lossless raw wire-log tarball, 10 overhead steel-tape graduation photographs, `Exp-2` processed three-source metrology tables, the Siemens TIA Portal Atomic Laser PLC source project, and the `Exp-7` M3DGR sealed cross-platform audit outputs.
 
 ---
 
-## Complete 8-Stage Chronological Timeline
+## Chronological Experimental Timeline
 
-| Stage | Standalone Dataset Folder | Inline in GitHub Repo? | Contents & Role in Study |
-| :---: | :--- | :---: | :--- |
-| **01** | `01_sensor_calibration_and_rail_geometry/` | Calibration JSON + rail geometry JSON (`weights/calibration/`, `data/ws4_scale_calibration/`) | Tri-IMU axis/gain/lag calibration (`tri_imu_calibration_F0.json`), post-realignment dual-limit rail geometry (`951.5 mm` hard span, symmetric stroke center `1790.95 mm`), and ES3 FW 1413 two-stage variable-speed braking probe. |
-| **02** | `02_pre_calibration_dev_and_benchmark_B1_B2_B3/` | Causal `.npz` splits (`data/b1_b2_b3_pre_calibration/`) | Pre-calibration 54-leg laboratory dataset (`O01–O54` only: `B1` 17 training legs + `B2+B3` 35 prior benchmark legs) used to train and freeze `C3`, `C2`, `C2_wheel`, `AG5`, `P1/P2/P3`, and interlock thresholds prior to rail realignment. |
-| **03** | `03_comms_and_measurement_characterization_ch25/` | 58,555-row Wi-Fi delay trace (`data/wireless_delay_trace/`) | Three-source measurement system characterization (ES3 Modbus RTU, PLC laser, ESP32 wireless tri-IMU) and the measured Wi-Fi delay sequence from the paired router relocation experiment used for realistic wireless red-team stress testing. |
-| **04** | `04_independent_metrology_scale_calibration_ws4/` | Calibration & GUM JSON (`data/ws4_scale_calibration/ws4_scale_check_20261204.json`) | Independent physical scale calibration performed **before** motion acquisition using a JJG 4-2015 Class-II 5 m steel tape across 5 bidirectional groups / 10 static stops (`200 mm` & `600 mm`): laser-vs-tape slope `1.000316` (`+0.032%`), static wheel scale `50.04839 mm/rev`, `u_scale(600 mm) = 1.49 mm`, plus **10 overhead macro verification photos** (`G1_start.jpg`–`G5_end.jpg` in Tier 2). |
-| **05** | `05_plc_v2_atomic_telemetry_acceptance_3x65s/` | Acceptance report (`data/ws4_scale_calibration/v2_static_check_report.json`) | Post-NTP Siemens S7-1200 G2 `LaserTelemetryV2` 64-slot ring-buffer 3-phase token-guard acceptance (`3 × 65 s` near/mid/far: `0 / 1,953` mismatches, `100%` completion, `31 ms` RTT) plus TIA Portal V2 source project (Tier 2). |
-| **06** | `06_ch27_post_calibration_42leg_physical_dataset/` | Custody & QC tables (`results/custody_audit.json`, `results/leg_quality_table.csv`) | **Lossless raw post-calibration 42-leg physical dataset (`ch27_live_20261204_bundle.tar.gz`, `238.63 MB`, SHA-256 `192b6272...` in Tier 2)**: 36 formal full-factorial legs (`C27A01–C27B36`) + 6 real physical two-stage variable-speed legs (`C27S01–C27S06`: `HD±`, `HX±`, `HA±`, plus `C27S02_A1`), single `pi_boot` & `esp_boot`, `0 / 37,309` PLC V2 mismatches (`0 / 40,081` total). |
-| **07** | `07_ch28_blind_evaluation_pack_and_results/` | **100% Included** (`data/ch28_blind_eval/`, `results/`) | 511 shuffled neutral causal blind replays (`R0001..R0511.npz`), 36 formal red-team handles (`RT01..RT36.npz`), unblinded ground-truth keys & laser anchors, and all authoritative published summary tables. |
-| **08** | `08_pi4b_realtime_concurrent_sidecar/` | **100% Included** (`data/pi4b_realtime/`) | Real Raspberry Pi 4B ARM64 (`aarch64`, 1.8 GHz, pure NumPy) 5–200 Hz compute benchmark (`0.000e+00 mm` parity vs. x86_64) plus 2 bidirectional `200 mm @ 150 rpm` real concurrent hardware legs (`336` same-boot 5 Hz receipts). |
+| Stage | Experiment | Standalone Dataset Folder | Inline in GitHub Repo? | Contents & Metrological Role |
+| :---: | :---: | :--- | :---: | :--- |
+| **01** | `Exp-1` | `01_exp1_sensor_calibration_and_rail_geometry/` | Calibration JSONs (`weights/calibration/`) | Tri-IMU rail-axis/gain/lag calibration ($n=25{,}812$/ch), post-realignment dual-limit rail hard span ($951.5\,\mathrm{mm}$, center $1790.95\,\mathrm{mm}$), and ES3 JOG step feedback timing ($21.1/22.1\,\mathrm{ms}$). |
+| **02** | `Exp-1` | `02_exp1_pre_realignment_dev_and_holdout_Ddev_Dpre/` | Causal `.npz` splits (`data/exp1_pre_realignment_dev_holdout/`) | Pre-realignment laboratory dataset (`D_dev` 17 training legs + `D_pre` 35 holdout legs, 385 non-template replays) used to train and freeze all 17 models and `FP-Guard` prior to rail realignment. |
+| **03** | `Exp-2` | `03_exp2_async_telemetry_and_wireless_delay/` | 58,555-row Wi-Fi delay trace (`data/exp2_wireless_delay_trace/`) | Three-source static timing ($3\times 65\,\mathrm{s}$, legacy torn reads 886/1,950 = 45.4%) and measured Wi-Fi arrival-delay trace from paired router relocation used in `Exp-5`. |
+| **04** | `Exp-3` | `04_exp3_static_steel_tape_scale_calibration/` | Calibration JSON (`data/exp3_scale_calibration_and_atomic_laser/static_steel_tape_calibration.json`) | Pre-motion static comparison against a 5 m JJG 4-2015 Class-II steel tape across 10 stops: laser-vs-tape OLS slope 1.000316 (RMS 0.543 mm), independent steel-tape wheel scale `50.03245 mm/rev`, static laser scale `50.04839 mm/rev`, JCGM 100:2008 RSS $U(k=2)=1.26\,\mathrm{mm}$ & G4 envelope $u=1.49\,\mathrm{mm}$ ($U_{95}=2.46\,\mathrm{mm}$), plus 10 overhead photographs (Tier 2). |
+| **05** | `Exp-3` | `05_exp3_atomic_laser_telemetry_acceptance/` | Acceptance JSON (`data/exp3_scale_calibration_and_atomic_laser/atomic_laser_static_acceptance.json`) | Siemens S7-1200 G2 64-slot atomic laser ring-buffer static acceptance (`3 × 65 s`: `0 / 1,953` mismatches, zero retries) plus TIA Portal PLC source project (Tier 2). |
+| **06** | `Exp-4` | `06_exp4_post_realignment_42leg_raw_dataset/` | Custody & QC tables (`results/custody_audit.json`, `results/leg_quality_table.csv`) | Lossless raw post-realignment physical dataset (`D_post`, 238.63 MB tarball in Tier 2): 36 formal legs (`32,455` polls) + 6 primary two-stage legs (`4,854` polls) + 1 retained first-attempt sensitivity capture (`819` polls) = `0 / 40,081` total atomic laser mismatches including static acceptance. |
+| **07** | `Exp-4/5` | `07_exp4_exp5_blind_benchmark_and_stress_results/` | **100% Included** (`data/exp4_prospective_blind_benchmark/`, `results/`) | 510 primary + 1 sensitivity (`R0205`) = 511 shuffled blind replays (`R0001..R0511.npz`), 36 formal stress handles (`RT01..RT36.npz`), ground-truth anchors, full 16-comparator Bootstrap CIs, dual-scale sensitivity CSV, and 26,136-run `Exp-5` audit. |
+| **08** | `Exp-6` | `08_exp6_arm64_parity_and_realtime_sidecar/` | **100% Included** (`data/exp6_arm64_realtime_verification/`) | Raspberry Pi 4B ARM64 single-threaded 5–200 Hz compute profile (`0.000 mm` endpoint parity vs. x86_64) plus 336 concurrent live 5 Hz 20-field receipts (`100%` compute compliance, `332/336` on-time publication). |
+| **09** | `Exp-7` | `09_exp7_m3dgr_cross_platform_generalization/` | **100% Included** (`scripts/exp7_m3dgr/`, `results/exp7_m3dgr/`) | Cross-platform frozen M3DGR replay (`Exp-7a`) and 6-axis gravity-subtraction diagnostic (`Exp-7b`) scripts, calibration JSONs, 125-window CSV, summaries, and sealed frozen predictions (raw M3DGR bags are distributed by [sjtuyinjie/M3DGR](https://github.com/sjtuyinjie/M3DGR)). |
 
 ## Governance Note
 
 - All personal workstation paths, usernames, private LAN IP addresses, and credentials have been sanitized prior to publication.
-- Previously sealed pre-calibration holdout splits (`prospective/` / `O55–O90`) remain strictly excluded from all public code, datasets, and analyses.
+- Previously sealed pre-realignment holdout splits remain excluded from all public code, datasets, and analyses.

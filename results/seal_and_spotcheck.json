@@ -60,24 +60,24 @@
     "threshold_mm": 1e-12,
     "replays_checked_count": 16,
     "models_checked_per_replay": [
-      "C3_gated_b1_tuned",
-      "C3_ungated",
-      "C2_gated_b1_tuned",
-      "C2_wheel",
-      "AG5",
-      "P1_with_tilt",
-      "P3_with_tilt",
-      "P1_with_tilt_gated_b1_tuned"
+      "PG_WIF_FP_Guard",
+      "PG_WIF_Ungated",
+      "OE_WIF_FP_Guard",
+      "Wheel_MLP",
+      "Sync_WIF",
+      "CF_DZ_Tilt",
+      "FDI_Bridge_Tilt",
+      "CF_DZ_Tilt_FP_Guard"
     ],
     "replay_max_abs_diff_by_model_mm": {
-      "C3_gated_b1_tuned": 0.0,
-      "C3_ungated": 1.1368683772161603e-13,
-      "C2_gated_b1_tuned": 0.0,
-      "C2_wheel": 0.0,
-      "AG5": 0.0,
-      "P1_with_tilt": 0.0,
-      "P3_with_tilt": 0.0,
-      "P1_with_tilt_gated_b1_tuned": 0.0
+      "PG_WIF_FP_Guard": 0.0,
+      "PG_WIF_Ungated": 1.1368683772161603e-13,
+      "OE_WIF_FP_Guard": 0.0,
+      "Wheel_MLP": 0.0,
+      "Sync_WIF": 0.0,
+      "CF_DZ_Tilt": 0.0,
+      "FDI_Bridge_Tilt": 0.0,
+      "CF_DZ_Tilt_FP_Guard": 0.0
     },
     "replay_checks": [
       {
@@ -89,14 +89,14 @@
         "speed_rpm": 20.0,
         "distance_mm": 50.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 7.105427357601002e-15,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 7.105427357601002e-15,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -109,14 +109,14 @@
         "speed_rpm": 150.0,
         "distance_mm": 200.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 2.842170943040401e-14,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 2.842170943040401e-14,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -129,14 +129,14 @@
         "speed_rpm": 300.0,
         "distance_mm": 600.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -149,14 +149,14 @@
         "speed_rpm": 20.0,
         "distance_mm": 600.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -169,14 +169,14 @@
         "speed_rpm": 300.0,
         "distance_mm": 600.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -189,14 +189,14 @@
         "speed_rpm": 150.0,
         "distance_mm": 200.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 2.842170943040401e-14,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 2.842170943040401e-14,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -209,14 +209,14 @@
         "speed_rpm": 300.0,
         "distance_mm": 50.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 7.105427357601002e-15,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 7.105427357601002e-15,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -229,14 +229,14 @@
         "speed_rpm": 150.0,
         "distance_mm": 600.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -249,14 +249,14 @@
         "speed_rpm": 300.0,
         "distance_mm": 200.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 2.842170943040401e-14,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 2.842170943040401e-14,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -269,14 +269,14 @@
         "speed_rpm": 20.0,
         "distance_mm": 200.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 2.842170943040401e-14,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 2.842170943040401e-14,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -289,14 +289,14 @@
         "speed_rpm": 300.0,
         "distance_mm": 600.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -309,14 +309,14 @@
         "speed_rpm": 150.0,
         "distance_mm": 600.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -329,14 +329,14 @@
         "speed_rpm": 300.0,
         "distance_mm": 600.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -349,14 +349,14 @@
         "speed_rpm": 300.0,
         "distance_mm": 540.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -369,14 +369,14 @@
         "speed_rpm": 300.0,
         "distance_mm": 500.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 5.684341886080802e-14,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 5.684341886080802e-14,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -389,23 +389,23 @@
         "speed_rpm": 300.0,
         "distance_mm": 520.0,
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0,
-          "C2_wheel": 0.0,
-          "AG5": 0.0,
-          "P1_with_tilt": 0.0,
-          "P3_with_tilt": 0.0,
-          "P1_with_tilt_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0,
+          "Wheel_MLP": 0.0,
+          "Sync_WIF": 0.0,
+          "CF_DZ_Tilt": 0.0,
+          "FDI_Bridge_Tilt": 0.0,
+          "CF_DZ_Tilt_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       }
     ],
     "redteam_cases_checked_count": 12,
     "redteam_models_checked": [
-      "C3_gated_b1_tuned",
-      "C3_ungated",
-      "C2_gated_b1_tuned"
+      "PG_WIF_FP_Guard",
+      "PG_WIF_Ungated",
+      "OE_WIF_FP_Guard"
     ],
     "redteam_max_abs_diff_mm": 1.1368683772161603e-13,
     "redteam_checks": [
@@ -414,9 +414,9 @@
         "family": "shift",
         "scenario_id": "shift_m15",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 7.105427357601002e-15,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 7.105427357601002e-15,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -425,9 +425,9 @@
         "family": "shift",
         "scenario_id": "shift_p35",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 2.842170943040401e-14,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 2.842170943040401e-14,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -436,9 +436,9 @@
         "family": "shift",
         "scenario_id": "shift_p15",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -447,9 +447,9 @@
         "family": "wireless",
         "scenario_id": "WIRE_SEQ",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -458,9 +458,9 @@
         "family": "wireless",
         "scenario_id": "WIRE_PEAK",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -469,9 +469,9 @@
         "family": "wireless",
         "scenario_id": "WIRE_PEAK",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 2.842170943040401e-14,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 2.842170943040401e-14,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -480,9 +480,9 @@
         "family": "compound",
         "scenario_id": "COMP_01",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 2.842170943040401e-14,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 2.842170943040401e-14,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -491,9 +491,9 @@
         "family": "compound",
         "scenario_id": "COMP_05",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -502,9 +502,9 @@
         "family": "compound",
         "scenario_id": "COMP_06",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 5.684341886080802e-14,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 5.684341886080802e-14,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -513,9 +513,9 @@
         "family": "blackout",
         "scenario_id": "BLK_08",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 2.842170943040401e-14,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 2.842170943040401e-14,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -524,9 +524,9 @@
         "family": "blackout",
         "scenario_id": "BLK_14",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 2.842170943040401e-14,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 2.842170943040401e-14,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       },
@@ -535,9 +535,9 @@
         "family": "blackout",
         "scenario_id": "BLK_04",
         "max_abs_diff_mm": {
-          "C3_gated_b1_tuned": 0.0,
-          "C3_ungated": 1.1368683772161603e-13,
-          "C2_gated_b1_tuned": 0.0
+          "PG_WIF_FP_Guard": 0.0,
+          "PG_WIF_Ungated": 1.1368683772161603e-13,
+          "OE_WIF_FP_Guard": 0.0
         },
         "all_lt_1e12": true
       }

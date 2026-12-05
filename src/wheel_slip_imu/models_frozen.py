@@ -1,11 +1,11 @@
 """Unified pure-NumPy loader and causal inference engine for all 17 frozen models.
 
-Supports:
-  - Primary gated & ungated candidates: C3_gated_b1_tuned, C3_gated_spec_v1, C3_ungated,
-    C2_gated_b1_tuned, C2_gated_spec_v1, C2_ungated
-  - Non-C3/C2 baselines: Wheel, C2_wheel, AG5
-  - Classical aligned-clock physics baselines: P1/P2/P3 (with_tilt & no_tilt) and
-    interlock-wrapped P1_with_tilt_gated_b1_tuned, P3_with_tilt_gated_b1_tuned.
+Canonical model families (see `docs/NOMENCLATURE.md`):
+  - Proposed & gated/ungated variants: PG_WIF_FP_Guard, PG_WIF_FP_Guard_Strict, PG_WIF_Ungated
+  - Odd/Even MLP ablations (no physics-bias head): OE_WIF_FP_Guard, OE_WIF_FP_Guard_Strict, OE_WIF_Ungated
+  - Passive, wheel-only & prior fusion baselines: Wheel_Only, Wheel_MLP, Sync_WIF
+  - Classical aligned-clock physics baselines: CF_DZ_Tilt, ESKF_ZUPT_Tilt, FDI_Bridge_Tilt,
+    CF_DZ_NoTilt, ESKF_ZUPT_NoTilt, FDI_Bridge_NoTilt, CF_DZ_Tilt_FP_Guard, FDI_Bridge_Tilt_FP_Guard.
 
 Zero PyTorch dependency; requires only NumPy.
 """
@@ -17,35 +17,16 @@ from typing import Any
 
 import numpy as np
 
-from . import ag5_legacy as AG5
 from . import fail_passive_interlock as FPI
 from . import physics_baselines as PB
+from . import sync_wif_baseline as SYNC_WIF
+from .nomenclature import ALL_17_MODELS, HEADLINE_7_MODELS, MODEL_DISPLAY_NAMES, resolve_model_key
 
 SEEDS = (42, 7, 11, 23, 31)
-WHEEL_SCALE_B1 = 1.0069184994201723
+WHEEL_SCALE_DEV = 1.0069184994201723
 BASE_MM_PER_REV = 49.791026702850466
 V_MOVE_MIN = 3.0
 T_ACTIVE_POST = 0.75
-
-ALL_17_MODELS: tuple[str, ...] = (
-    "C3_gated_b1_tuned",
-    "C3_gated_spec_v1",
-    "C3_ungated",
-    "C2_gated_b1_tuned",
-    "C2_gated_spec_v1",
-    "C2_ungated",
-    "Wheel",
-    "C2_wheel",
-    "AG5",
-    "P1_with_tilt",
-    "P2_with_tilt",
-    "P3_with_tilt",
-    "P1_no_tilt",
-    "P2_no_tilt",
-    "P3_no_tilt",
-    "P1_with_tilt_gated_b1_tuned",
-    "P3_with_tilt_gated_b1_tuned",
-)
 
 
 def default_weights_dir() -> Path:
@@ -54,12 +35,18 @@ def default_weights_dir() -> Path:
 
 def load_frozen_configs(weights_dir: Path | None = None) -> dict[str, Any]:
     wdir = default_weights_dir() if weights_dir is None else Path(weights_dir)
-    c3 = [json.loads((wdir / "C3" / f"C3_{s}.json").read_text(encoding="utf-8")) for s in SEEDS]
-    c2 = [json.loads((wdir / "C2" / f"C2_{s}.json").read_text(encoding="utf-8")) for s in SEEDS]
-    cw = [json.loads((wdir / "C2_wheel" / f"C2_wheel_{s}.json").read_text(encoding="utf-8")) for s in SEEDS]
-    ag5 = json.loads((wdir / "AG5" / "AG4x_ens5_span23_aug.json").read_text(encoding="utf-8"))["members"]
-    phys = json.loads((wdir / "physics" / "b1_fitted_configs.json").read_text(encoding="utf-8"))
-    return {"C3": c3, "C2": c2, "C2_wheel": cw, "AG5": ag5, "PHYS": phys}
+    pg_wif = [json.loads((wdir / "pg_wif" / f"pg_wif_seed{s}.json").read_text(encoding="utf-8")) for s in SEEDS]
+    oe_wif = [json.loads((wdir / "oe_wif" / f"oe_wif_seed{s}.json").read_text(encoding="utf-8")) for s in SEEDS]
+    wheel_mlp = [json.loads((wdir / "wheel_mlp" / f"wheel_mlp_seed{s}.json").read_text(encoding="utf-8")) for s in SEEDS]
+    sync_wif = json.loads((wdir / "sync_wif" / "sync_wif_ens5.json").read_text(encoding="utf-8"))["members"]
+    phys = json.loads((wdir / "physics" / "dev_fitted_physics_baselines.json").read_text(encoding="utf-8"))
+    return {
+        "PG_WIF": pg_wif,
+        "OE_WIF": oe_wif,
+        "Wheel_MLP": wheel_mlp,
+        "Sync_WIF": sync_wif,
+        "PHYS": phys,
+    }
 
 
 def _wheel_state(x: dict[str, Any]):
@@ -84,8 +71,8 @@ def _wheel_state(x: dict[str, Any]):
     return valid, dw, v, hist
 
 
-def predict_c2_wheel_members(x: dict[str, Any], cfgs: list[dict[str, Any]]) -> np.ndarray:
-    """Exact pure-NumPy causal wheel-only ablation (C2_wheel, zero IMU usage)."""
+def predict_wheel_mlp_members(x: dict[str, Any], cfgs: list[dict[str, Any]]) -> np.ndarray:
+    """Exact pure-NumPy causal wheel-only ablation (Wheel-MLP, zero IMU usage)."""
     q = np.asarray(x["q_abs"], dtype=np.float64)
     w = np.asarray(x["w"], dtype=np.float64)
     h = np.asarray(x["h"], dtype=np.float64)
@@ -142,9 +129,9 @@ def predict_c2_wheel_members(x: dict[str, Any], cfgs: list[dict[str, Any]]) -> n
     return np.stack(members_out, axis=0)
 
 
-def predict_c2_or_c3_ungated(model_name: str, x: dict[str, Any], cfgs: list[dict[str, Any]]) -> np.ndarray:
-    """Bit-exact O(1)-per-tick causal ensemble prediction for ungated C2 or C3."""
-    eng = FPI.IncrementalC2C3Engine(model_name, cfgs)
+def predict_wif_ungated(base_name: str, x: dict[str, Any], cfgs: list[dict[str, Any]]) -> np.ndarray:
+    """Bit-exact O(1)-per-tick causal ensemble prediction for ungated PG-WIF or OE-WIF."""
+    eng = FPI.IncrementalWIFEngine(base_name, cfgs)
     n = len(x["w"])
     y = np.empty(n, dtype=np.float64)
     for k in range(n):
@@ -201,6 +188,7 @@ def predict_replay_dict(
     w_override: np.ndarray | None = None,
 ) -> dict[str, Any]:
     """Run any of the 17 frozen models on one blind replay dictionary loaded from `R*.npz`."""
+    mkey = resolve_model_key(model_key)
     w = np.asarray(z["w"] if w_override is None else w_override, dtype=np.float64)
     x_aligned = {
         "q_abs": z["q_abs"], "q": z["q"], "s": z["s"], "h": z["h"], "w": w,
@@ -211,45 +199,44 @@ def predict_replay_dict(
         "map_lag_dv": z["map_lag_dv"], "map_lag_support": z["map_lag_support"],
     }
 
-    if model_key == "Wheel":
+    if mkey == "Wheel_Only":
         return {"y": w.copy(), "states_after": ["PASSIVE_LATCHED"] * len(w), "receipts": None}
 
-    if model_key == "C2_wheel":
-        return {"y": predict_c2_wheel_members(x_aligned, configs["C2_wheel"]).mean(axis=0), "states_after": ["ACTIVE"] * len(w), "receipts": None}
+    if mkey == "Wheel_MLP":
+        return {"y": predict_wheel_mlp_members(x_aligned, configs["Wheel_MLP"]).mean(axis=0), "states_after": ["ACTIVE"] * len(w), "receipts": None}
 
-    if model_key == "AG5":
-        x_ag5 = {
+    if mkey == "Sync_WIF":
+        x_sync = {
             "q": z["q"], "q_abs": z["q_abs"], "w": w,
             "I": z["ag5_I"], "J": z["ag5_J"], "valid": z["ag5_valid"],
             "map_lag_dv": z["ag5_map_lag_dv"], "map_lag_support": z["ag5_map_lag_support"],
         }
-        return {"y": AG5.predict_ag5_members(x_ag5, configs["AG5"]).mean(axis=0), "states_after": ["ACTIVE"] * len(w), "receipts": None}
+        return {"y": SYNC_WIF.predict_ag5_members(x_sync, configs["Sync_WIF"]).mean(axis=0), "states_after": ["ACTIVE"] * len(w), "receipts": None}
 
-    if model_key in ("C3_ungated", "C2_ungated"):
-        base = model_key.split("_")[0]
-        return {"y": predict_c2_or_c3_ungated(base, x_aligned, configs[base]), "states_after": ["ACTIVE"] * len(w), "receipts": None}
+    if mkey in ("PG_WIF_Ungated", "OE_WIF_Ungated"):
+        base = "PG_WIF" if mkey.startswith("PG_WIF") else "OE_WIF"
+        return {"y": predict_wif_ungated(base, x_aligned, configs[base]), "states_after": ["ACTIVE"] * len(w), "receipts": None}
 
-    if model_key in ("P1_with_tilt", "P2_with_tilt", "P3_with_tilt", "P1_no_tilt", "P2_no_tilt", "P3_no_tilt"):
-        return {"y": PB.predict_model(model_key, x_aligned, configs["PHYS"][model_key]), "states_after": ["ACTIVE"] * len(w), "receipts": None}
+    if mkey in ("CF_DZ_Tilt", "ESKF_ZUPT_Tilt", "FDI_Bridge_Tilt", "CF_DZ_NoTilt", "ESKF_ZUPT_NoTilt", "FDI_Bridge_NoTilt"):
+        return {"y": PB.predict_model(mkey, x_aligned, configs["PHYS"][mkey]), "states_after": ["ACTIVE"] * len(w), "receipts": None}
 
     gated_map = {
-        "C3_gated_b1_tuned": ("C3", FPI.SPEC_V1_B1_TUNED_CONFIG, "cw_slow_count_200ms"),
-        "C3_gated_spec_v1": ("C3", FPI.SPEC_V1_CONFIG, "cw_slow_count_100ms"),
-        "C2_gated_b1_tuned": ("C2", FPI.SPEC_V1_B1_TUNED_CONFIG, "cw_slow_count_200ms"),
-        "C2_gated_spec_v1": ("C2", FPI.SPEC_V1_CONFIG, "cw_slow_count_100ms"),
-        "P1_with_tilt_gated_b1_tuned": ("P1_with_tilt", FPI.SPEC_V1_B1_TUNED_CONFIG, "cw_slow_count_200ms"),
-        "P3_with_tilt_gated_b1_tuned": ("P3_with_tilt", FPI.SPEC_V1_B1_TUNED_CONFIG, "cw_slow_count_200ms"),
+        "PG_WIF_FP_Guard": ("PG_WIF", FPI.FP_GUARD_CONFIG, "cw_slow_count_200ms"),
+        "PG_WIF_FP_Guard_Strict": ("PG_WIF", FPI.FP_GUARD_STRICT_CONFIG, "cw_slow_count_100ms"),
+        "OE_WIF_FP_Guard": ("OE_WIF", FPI.FP_GUARD_CONFIG, "cw_slow_count_200ms"),
+        "OE_WIF_FP_Guard_Strict": ("OE_WIF", FPI.FP_GUARD_STRICT_CONFIG, "cw_slow_count_100ms"),
+        "CF_DZ_Tilt_FP_Guard": ("CF_DZ_Tilt", FPI.FP_GUARD_CONFIG, "cw_slow_count_200ms"),
+        "FDI_Bridge_Tilt_FP_Guard": ("FDI_Bridge_Tilt", FPI.FP_GUARD_CONFIG, "cw_slow_count_200ms"),
     }
-    if model_key in gated_map:
-        base_model, icfg, slow_key = gated_map[model_key]
+    if mkey in gated_map:
+        base_model, icfg, slow_key = gated_map[mkey]
         ch_win, max_arr, timing, sh, pi_boot, esp_boot = _build_interlock_inputs_from_npz(z, slow_key)
-        res = FPI.run_offline_replay_with_interlock(
+        return FPI.run_offline_replay_with_interlock(
             base_model, x_aligned, configs, icfg,
             channel_windows=ch_win, max_arrival_ns_list=max_arr,
             timing=timing, shift_interval_ms=sh,
             pi_boot=pi_boot, esp_boot=esp_boot, origin_ns=0,
             collect_receipts=True,
         )
-        return res
 
     raise ValueError(f"Unknown frozen model key: {model_key}")

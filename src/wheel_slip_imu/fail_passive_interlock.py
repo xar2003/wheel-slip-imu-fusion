@@ -119,6 +119,10 @@ SPEC_V1_B1_TUNED_CONFIG: dict[str, Any] = {
     "trip_on_no_geometric_lag_at_rest": False,
 }
 
+# Canonical publication aliases for FP-Guard configurations
+FP_GUARD_STRICT_CONFIG: dict[str, Any] = SPEC_V1_CONFIG
+FP_GUARD_CONFIG: dict[str, Any] = SPEC_V1_B1_TUNED_CONFIG
+
 RECEIPT_REQUIRED_FIELDS: tuple[str, ...] = (
     "pi_boot",
     "esp_boot",
@@ -196,8 +200,8 @@ class IncrementalC2C3Engine:
     """
 
     def __init__(self, model_name: str, cfgs: list[dict[str, Any]]):
-        if model_name not in ("C2", "C3"):
-            raise ValueError(f"Unsupported model for IncrementalC2C3Engine: {model_name}")
+        if model_name not in ("PG_WIF", "OE_WIF", "C3", "C2"):
+            raise ValueError(f"Unsupported model for IncrementalWIFEngine: {model_name}")
         self.model_name = model_name
         self.cfgs = cfgs
         self.n_members = len(cfgs)
@@ -626,15 +630,19 @@ class EpochPhysicsDiagnosticEngine:
 
 
 def build_frozen_engine(model_name: str, configs: dict[str, Any]):
-    if model_name in ("C2", "C3"):
+    if model_name in ("PG_WIF", "OE_WIF", "C3", "C2"):
         return IncrementalC2C3Engine(model_name, configs[model_name])
-    if model_name in ("P1_with_tilt", "P3_with_tilt"):
+    if model_name in ("CF_DZ_Tilt", "FDI_Bridge_Tilt", "P1_with_tilt", "P3_with_tilt"):
         return EpochPhysicsDiagnosticEngine(model_name, configs["PHYS"][model_name])
     raise ValueError(f"Unsupported model for interlock wrapper: {model_name}")
 
 
+# Canonical publication alias
+IncrementalWIFEngine = IncrementalC2C3Engine
+
+
 class FailPassiveInterlockWrapper:
-    """Strictly causal outer fail-passive safety interlock implementing WS6-fail-passive-1."""
+    """Strictly causal outer fail-passive safety interlock (FP-Guard)."""
 
     def __init__(
         self,
@@ -658,7 +666,7 @@ class FailPassiveInterlockWrapper:
         self.gains = np.asarray(self.engine.gains, dtype=np.float64)
         self.n_members = int(self.engine.n_members)
         self.has_phys_head = bool(self.engine.phys_head)
-        self.has_mlp_head = model_name in ("C2", "C3")
+        self.has_mlp_head = model_name in ("PG_WIF", "OE_WIF", "C3", "C2")
 
         self.reset()
 

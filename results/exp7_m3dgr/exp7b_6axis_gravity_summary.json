@@ -1,0 +1,1572 @@
+{
+  "Wheel-float01": {
+    "sequence": "Wheel-float01",
+    "mocap_breaks": 3,
+    "longest_continuous_s": 106.27526926994324,
+    "longest_continuous_signed_err_mm": {
+      "Wheel_Only": 3930.7127696105526,
+      "PG_WIF_FP_Guard": 3930.7127696105526,
+      "PG_WIF_Ungated": -14893.072660795055,
+      "OE_WIF_Ungated": 3679.4061639081556,
+      "ESKF_ZUPT_NoTilt": 2828.1723074749025,
+      "FDI_Bridge_NoTilt": -1316.4441900360762,
+      "CF_DZ_NoTilt": -2486.900350536551
+    },
+    "all_5s": {
+      "n_windows": 21,
+      "Wheel_Only": {
+        "mae_mm": 261.39399885311343,
+        "median_mm": 17.10623995860442,
+        "p95_mm": 1218.116291680637,
+        "max_mm": 1353.5361851529215
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 261.39399885311343,
+        "median_mm": 17.10623995860442,
+        "p95_mm": 1218.116291680637,
+        "max_mm": 1353.5361851529215,
+        "better_gt_1mm": 0,
+        "within_1mm": 21,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 1150.9635542864746,
+        "median_mm": 913.0423916720711,
+        "p95_mm": 2823.3690420240805,
+        "max_mm": 3997.1227717043175,
+        "better_gt_1mm": 2,
+        "within_1mm": 0,
+        "worse_gt_1mm": 19
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 258.5179475490619,
+        "median_mm": 28.295159853976656,
+        "p95_mm": 1164.0288810022143,
+        "max_mm": 1305.32858695108,
+        "better_gt_1mm": 7,
+        "within_1mm": 4,
+        "worse_gt_1mm": 10
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 621.2987515124839,
+        "median_mm": 408.4693045246413,
+        "p95_mm": 1647.5344252813939,
+        "max_mm": 2549.3207020583377,
+        "better_gt_1mm": 4,
+        "within_1mm": 0,
+        "worse_gt_1mm": 17
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 651.6459331672538,
+        "median_mm": 489.5777323542487,
+        "p95_mm": 1552.8881861123373,
+        "max_mm": 2150.905471861148,
+        "better_gt_1mm": 3,
+        "within_1mm": 0,
+        "worse_gt_1mm": 18
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 534.0846332186802,
+        "median_mm": 395.6816652806756,
+        "p95_mm": 1429.8932074131244,
+        "max_mm": 2777.365833490816,
+        "better_gt_1mm": 4,
+        "within_1mm": 0,
+        "worse_gt_1mm": 17
+      }
+    },
+    "low_turn_5s": {
+      "n_windows": 5,
+      "Wheel_Only": {
+        "mae_mm": 905.9891711096076,
+        "median_mm": 1192.434929136094,
+        "p95_mm": 1326.4522064584646,
+        "max_mm": 1353.5361851529215
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 905.9891711096076,
+        "median_mm": 1192.434929136094,
+        "p95_mm": 1326.4522064584646,
+        "max_mm": 1353.5361851529215,
+        "better_gt_1mm": 0,
+        "within_1mm": 5,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 1495.2212609474652,
+        "median_mm": 1665.2462642674982,
+        "p95_mm": 2594.420376375467,
+        "max_mm": 2823.3690420240805,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 4
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 879.4218916525602,
+        "median_mm": 1126.6102083712776,
+        "p95_mm": 1277.068645761307,
+        "max_mm": 1305.32858695108,
+        "better_gt_1mm": 3,
+        "within_1mm": 0,
+        "worse_gt_1mm": 2
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 785.5460809549297,
+        "median_mm": 468.07782954129834,
+        "p95_mm": 1520.4294186245495,
+        "max_mm": 1647.5344252813939,
+        "better_gt_1mm": 3,
+        "within_1mm": 0,
+        "worse_gt_1mm": 2
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 1066.0459105724196,
+        "median_mm": 814.7069991146304,
+        "p95_mm": 1979.0015712878144,
+        "max_mm": 2150.905471861148,
+        "better_gt_1mm": 2,
+        "within_1mm": 0,
+        "worse_gt_1mm": 3
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 813.7036671405215,
+        "median_mm": 698.5733001344407,
+        "p95_mm": 1303.5848387567135,
+        "max_mm": 1429.8932074131244,
+        "better_gt_1mm": 3,
+        "within_1mm": 0,
+        "worse_gt_1mm": 2
+      }
+    },
+    "high_turn_5s": {
+      "n_windows": 16,
+      "Wheel_Only": {
+        "mae_mm": 59.958007522958965,
+        "median_mm": 13.93794621879863,
+        "p95_mm": 222.21383832206243,
+        "max_mm": 694.0983447522503
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 59.958007522958965,
+        "median_mm": 13.93794621879863,
+        "p95_mm": 222.21383832206243,
+        "max_mm": 694.0983447522503,
+        "better_gt_1mm": 0,
+        "within_1mm": 16,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 1043.3830209549153,
+        "median_mm": 822.6747258982014,
+        "p95_mm": 2424.4491639729304,
+        "max_mm": 3997.1227717043175,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 15
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 64.48546501671866,
+        "median_mm": 17.507520765402887,
+        "p95_mm": 217.00754192405498,
+        "max_mm": 667.8297990845676,
+        "better_gt_1mm": 4,
+        "within_1mm": 4,
+        "worse_gt_1mm": 8
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 569.9714610617195,
+        "median_mm": 317.8577108314661,
+        "p95_mm": 1440.6862615373348,
+        "max_mm": 2549.3207020583377,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 15
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 522.1459402281395,
+        "median_mm": 436.16206853521476,
+        "p95_mm": 997.010143732375,
+        "max_mm": 1552.8881861123373,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 15
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 446.7036851181048,
+        "median_mm": 317.0506192709329,
+        "p95_mm": 1213.109830330793,
+        "max_mm": 2777.365833490816,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 15
+      }
+    },
+    "wheel_accurate_5s_le50mm": {
+      "n_windows": 14,
+      "Wheel_Only": {
+        "mae_mm": 12.192865616224854,
+        "median_mm": 11.817777177930225,
+        "p95_mm": 21.651464746363875,
+        "max_mm": 25.08361494206156
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 12.192865616224854,
+        "median_mm": 11.817777177930225,
+        "p95_mm": 21.651464746363875,
+        "max_mm": 25.08361494206156,
+        "better_gt_1mm": 0,
+        "within_1mm": 14,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 1011.0145273620848,
+        "median_mm": 793.4527205650222,
+        "p95_mm": 2634.1389783371146,
+        "max_mm": 3997.1227717043175,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 14
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 21.521461658117833,
+        "median_mm": 13.564383366687025,
+        "p95_mm": 61.59666390103125,
+        "max_mm": 66.73345620388409,
+        "better_gt_1mm": 2,
+        "within_1mm": 3,
+        "worse_gt_1mm": 9
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 693.5742953600912,
+        "median_mm": 536.7530557960104,
+        "p95_mm": 1588.5041869401348,
+        "max_mm": 2549.3207020583377,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 14
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 587.8793531083793,
+        "median_mm": 437.07495756282924,
+        "p95_mm": 1073.0704145638276,
+        "max_mm": 1552.8881861123373,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 14
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 501.7860184560974,
+        "median_mm": 338.4375370545929,
+        "p95_mm": 1491.0064284069808,
+        "max_mm": 2777.365833490816,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 14
+      }
+    },
+    "wheel_slip_5s_gt100mm": {
+      "n_windows": 5,
+      "Wheel_Only": {
+        "mae_mm": 1039.7921170716454,
+        "median_mm": 1192.434929136094,
+        "p95_mm": 1326.4522064584646,
+        "max_mm": 1353.5361851529215
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 1039.7921170716454,
+        "median_mm": 1192.434929136094,
+        "p95_mm": 1326.4522064584646,
+        "max_mm": 1353.5361851529215,
+        "better_gt_1mm": 0,
+        "within_1mm": 5,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 1370.2942879564366,
+        "median_mm": 1665.2462642674982,
+        "p95_mm": 2594.420376375467,
+        "max_mm": 2823.3690420240805,
+        "better_gt_1mm": 2,
+        "within_1mm": 0,
+        "worse_gt_1mm": 3
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 1007.000449287612,
+        "median_mm": 1126.6102083712776,
+        "p95_mm": 1277.068645761307,
+        "max_mm": 1305.32858695108,
+        "better_gt_1mm": 4,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 631.7737938310281,
+        "median_mm": 427.23940223664806,
+        "p95_mm": 1411.6431061333747,
+        "max_mm": 1647.5344252813939,
+        "better_gt_1mm": 4,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 932.7326619869503,
+        "median_mm": 583.6533805375893,
+        "p95_mm": 1979.0015712878144,
+        "max_mm": 2150.905471861148,
+        "better_gt_1mm": 3,
+        "within_1mm": 0,
+        "worse_gt_1mm": 2
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 688.7848192688349,
+        "median_mm": 596.4865415167023,
+        "p95_mm": 1283.6292259573875,
+        "max_mm": 1429.8932074131244,
+        "better_gt_1mm": 4,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      }
+    },
+    "wheel_float_5s_excur20_wheel100": {
+      "n_windows": 0
+    },
+    "fp_guard_active_fraction": 0.0,
+    "fp_guard_fallback_fraction": 1.0,
+    "fp_guard_reason_counts": {
+      "TWO_CH_DISAGREE_DIRECT": 33,
+      "LAG_CONSENSUS_LOW": 3
+    }
+  },
+  "Wheel-float02": {
+    "sequence": "Wheel-float02",
+    "mocap_breaks": 1,
+    "longest_continuous_s": 147.2551691532135,
+    "longest_continuous_signed_err_mm": {
+      "Wheel_Only": 6255.071566893785,
+      "PG_WIF_FP_Guard": 6255.071566893785,
+      "PG_WIF_Ungated": 1422.9767741379037,
+      "OE_WIF_Ungated": 5830.236978558409,
+      "ESKF_ZUPT_NoTilt": 11503.968289827142,
+      "FDI_Bridge_NoTilt": 6590.690040685775,
+      "CF_DZ_NoTilt": 4639.288687530992
+    },
+    "all_5s": {
+      "n_windows": 29,
+      "Wheel_Only": {
+        "mae_mm": 230.99142853921128,
+        "median_mm": 16.853487734042574,
+        "p95_mm": 1231.7806835672409,
+        "max_mm": 1492.6698551726386
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 230.99142853921128,
+        "median_mm": 16.853487734042574,
+        "p95_mm": 1231.7806835672409,
+        "max_mm": 1492.6698551726386,
+        "better_gt_1mm": 0,
+        "within_1mm": 29,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 438.32239744256026,
+        "median_mm": 302.71859978257316,
+        "p95_mm": 1105.4670333627985,
+        "max_mm": 1907.919169343816,
+        "better_gt_1mm": 5,
+        "within_1mm": 1,
+        "worse_gt_1mm": 23
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 224.74529628364658,
+        "median_mm": 22.197062652281602,
+        "p95_mm": 1209.8823837998575,
+        "max_mm": 1422.1283851144235,
+        "better_gt_1mm": 14,
+        "within_1mm": 5,
+        "worse_gt_1mm": 10
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 639.6373996663009,
+        "median_mm": 629.0059853002322,
+        "p95_mm": 1507.7008509736393,
+        "max_mm": 2070.891515584376,
+        "better_gt_1mm": 3,
+        "within_1mm": 2,
+        "worse_gt_1mm": 24
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 512.2254621635751,
+        "median_mm": 465.1117072179295,
+        "p95_mm": 1463.7669378218905,
+        "max_mm": 1829.0796456409553,
+        "better_gt_1mm": 5,
+        "within_1mm": 3,
+        "worse_gt_1mm": 21
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 409.0410503077175,
+        "median_mm": 175.22888819769287,
+        "p95_mm": 1361.9954855154285,
+        "max_mm": 2170.793068635632,
+        "better_gt_1mm": 5,
+        "within_1mm": 0,
+        "worse_gt_1mm": 24
+      }
+    },
+    "low_turn_5s": {
+      "n_windows": 13,
+      "Wheel_Only": {
+        "mae_mm": 484.01254918572147,
+        "median_mm": 17.263532364733692,
+        "p95_mm": 1350.0862356009548,
+        "max_mm": 1492.6698551726386
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 484.01254918572147,
+        "median_mm": 17.263532364733692,
+        "p95_mm": 1350.0862356009548,
+        "max_mm": 1492.6698551726386,
+        "better_gt_1mm": 0,
+        "within_1mm": 13,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 652.9096678637543,
+        "median_mm": 551.3638123027522,
+        "p95_mm": 1435.6564365290342,
+        "max_mm": 1907.919169343816,
+        "better_gt_1mm": 5,
+        "within_1mm": 0,
+        "worse_gt_1mm": 8
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 477.51697627606296,
+        "median_mm": 93.071429131694,
+        "p95_mm": 1323.0059676681774,
+        "max_mm": 1422.1283851144235,
+        "better_gt_1mm": 5,
+        "within_1mm": 1,
+        "worse_gt_1mm": 7
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 897.4845331112458,
+        "median_mm": 804.3261086695493,
+        "p95_mm": 1783.8445354021726,
+        "max_mm": 2070.891515584376,
+        "better_gt_1mm": 3,
+        "within_1mm": 0,
+        "worse_gt_1mm": 10
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 758.4471845127241,
+        "median_mm": 701.2028361001794,
+        "p95_mm": 1795.9681171536397,
+        "max_mm": 1829.0796456409553,
+        "better_gt_1mm": 4,
+        "within_1mm": 0,
+        "worse_gt_1mm": 9
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 673.5577586935441,
+        "median_mm": 501.6271768483339,
+        "p95_mm": 1837.990935699254,
+        "max_mm": 2170.793068635632,
+        "better_gt_1mm": 4,
+        "within_1mm": 0,
+        "worse_gt_1mm": 9
+      }
+    },
+    "high_turn_5s": {
+      "n_windows": 16,
+      "Wheel_Only": {
+        "mae_mm": 25.411768013921744,
+        "median_mm": 13.557798540143267,
+        "p95_mm": 61.30640185533639,
+        "max_mm": 67.1592281612975
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 25.411768013921744,
+        "median_mm": 13.557798540143267,
+        "p95_mm": 61.30640185533639,
+        "max_mm": 67.1592281612975,
+        "better_gt_1mm": 0,
+        "within_1mm": 16,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 263.97024022534015,
+        "median_mm": 241.09741310086656,
+        "p95_mm": 578.7013254581639,
+        "max_mm": 586.8037476928675,
+        "better_gt_1mm": 0,
+        "within_1mm": 1,
+        "worse_gt_1mm": 15
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 19.368306289808288,
+        "median_mm": 11.233832991438248,
+        "p95_mm": 55.25254749963551,
+        "max_mm": 56.24222467879008,
+        "better_gt_1mm": 9,
+        "within_1mm": 4,
+        "worse_gt_1mm": 3
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 430.1366037422831,
+        "median_mm": 349.23762212821316,
+        "p95_mm": 1177.074299009992,
+        "max_mm": 1228.3637340795194,
+        "better_gt_1mm": 0,
+        "within_1mm": 2,
+        "worse_gt_1mm": 14
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 312.1703127548914,
+        "median_mm": 199.79403509725898,
+        "p95_mm": 866.5538645393358,
+        "max_mm": 896.0259185359027,
+        "better_gt_1mm": 1,
+        "within_1mm": 3,
+        "worse_gt_1mm": 12
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 194.1212247442333,
+        "median_mm": 168.28889058225832,
+        "p95_mm": 426.55293451494526,
+        "max_mm": 535.1017887758535,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 15
+      }
+    },
+    "wheel_accurate_5s_le50mm": {
+      "n_windows": 20,
+      "Wheel_Only": {
+        "mae_mm": 14.038337667890186,
+        "median_mm": 8.757357216072705,
+        "p95_mm": 45.824488627306714,
+        "max_mm": 47.74682620454405
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 14.038337667890186,
+        "median_mm": 8.757357216072705,
+        "p95_mm": 45.824488627306714,
+        "max_mm": 47.74682620454405,
+        "better_gt_1mm": 0,
+        "within_1mm": 20,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 361.7889781761997,
+        "median_mm": 241.09741310086656,
+        "p95_mm": 980.9952221707355,
+        "max_mm": 1120.8146146525146,
+        "better_gt_1mm": 0,
+        "within_1mm": 1,
+        "worse_gt_1mm": 19
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 22.587039666295937,
+        "median_mm": 11.233832991438248,
+        "p95_mm": 71.44346478625829,
+        "max_mm": 93.071429131694,
+        "better_gt_1mm": 7,
+        "within_1mm": 5,
+        "worse_gt_1mm": 8
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 512.3442629849036,
+        "median_mm": 453.9874475693134,
+        "p95_mm": 1314.9514954341848,
+        "max_mm": 1592.4798819473713,
+        "better_gt_1mm": 0,
+        "within_1mm": 2,
+        "worse_gt_1mm": 18
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 399.8774531525508,
+        "median_mm": 388.6012557897375,
+        "p95_mm": 896.5917061385874,
+        "max_mm": 907.3416705895943,
+        "better_gt_1mm": 0,
+        "within_1mm": 3,
+        "worse_gt_1mm": 17
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 288.84369212036245,
+        "median_mm": 189.67921361260687,
+        "p95_mm": 691.4171933380521,
+        "max_mm": 980.8044431760704,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 20
+      }
+    },
+    "wheel_slip_5s_gt100mm": {
+      "n_windows": 6,
+      "Wheel_Only": {
+        "mae_mm": 1039.641878165684,
+        "median_mm": 1183.440357894031,
+        "p95_mm": 1433.2600136844371,
+        "max_mm": 1492.6698551726386
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 1039.641878165684,
+        "median_mm": 1183.440357894031,
+        "p95_mm": 1433.2600136844371,
+        "max_mm": 1492.6698551726386,
+        "better_gt_1mm": 0,
+        "within_1mm": 6,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 712.8859376390711,
+        "median_mm": 542.7638467654633,
+        "p95_mm": 1701.5507923649182,
+        "max_mm": 1907.919169343816,
+        "better_gt_1mm": 5,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 988.8962276697648,
+        "median_mm": 1106.575545879905,
+        "p95_mm": 1380.8273778451544,
+        "max_mm": 1422.1283851144235,
+        "better_gt_1mm": 5,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 1017.8512422426471,
+        "median_mm": 1012.4075626835775,
+        "p95_mm": 1898.3017128165427,
+        "max_mm": 2070.891515584376,
+        "better_gt_1mm": 3,
+        "within_1mm": 0,
+        "worse_gt_1mm": 3
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 1032.1401949311867,
+        "median_mm": 921.7372994789748,
+        "p95_mm": 1815.2831754379072,
+        "max_mm": 1829.0796456409553,
+        "better_gt_1mm": 4,
+        "within_1mm": 0,
+        "worse_gt_1mm": 2
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 950.5016685459208,
+        "median_mm": 854.0956890382777,
+        "p95_mm": 2032.1255132454748,
+        "max_mm": 2170.793068635632,
+        "better_gt_1mm": 4,
+        "within_1mm": 0,
+        "worse_gt_1mm": 2
+      }
+    },
+    "wheel_float_5s_excur20_wheel100": {
+      "n_windows": 0
+    },
+    "fp_guard_active_fraction": 0.0,
+    "fp_guard_fallback_fraction": 1.0,
+    "fp_guard_reason_counts": {
+      "TWO_CH_DISAGREE_DIRECT": 709,
+      "LAG_CONSENSUS_LOW": 3
+    }
+  },
+  "Sha-turn01": {
+    "sequence": "Sha-turn01",
+    "mocap_breaks": 0,
+    "longest_continuous_s": 138.39878678321838,
+    "longest_continuous_signed_err_mm": {
+      "Wheel_Only": -309.243514561138,
+      "PG_WIF_FP_Guard": -309.243514561138,
+      "PG_WIF_Ungated": -172872.95864856758,
+      "OE_WIF_Ungated": -1886.1849217961062,
+      "ESKF_ZUPT_NoTilt": -48439.78410126823,
+      "FDI_Bridge_NoTilt": -27374.198949611236,
+      "CF_DZ_NoTilt": -46455.88389653916
+    },
+    "all_5s": {
+      "n_windows": 27,
+      "Wheel_Only": {
+        "mae_mm": 49.77966749306919,
+        "median_mm": 33.51754727982279,
+        "p95_mm": 104.59803128268541,
+        "max_mm": 181.9042526522171
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 49.77966749306919,
+        "median_mm": 33.51754727982279,
+        "p95_mm": 104.59803128268541,
+        "max_mm": 181.9042526522171,
+        "better_gt_1mm": 0,
+        "within_1mm": 27,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 6143.038650512379,
+        "median_mm": 6420.438005174774,
+        "p95_mm": 9516.456800847149,
+        "max_mm": 11348.056766507332,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 27
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 84.17180705227571,
+        "median_mm": 63.56051527352247,
+        "p95_mm": 186.99696998606743,
+        "max_mm": 280.22846992421864,
+        "better_gt_1mm": 8,
+        "within_1mm": 1,
+        "worse_gt_1mm": 18
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 1931.0940205485056,
+        "median_mm": 1785.4618291933384,
+        "p95_mm": 4209.353816995432,
+        "max_mm": 4597.737615583423,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 27
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 1131.6830030533367,
+        "median_mm": 1115.3669406600911,
+        "p95_mm": 2081.8141923126855,
+        "max_mm": 2247.762478848268,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 27
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 1701.5040145143957,
+        "median_mm": 1761.0697843393555,
+        "p95_mm": 2959.1771958260933,
+        "max_mm": 4004.951404869951,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 26
+      }
+    },
+    "low_turn_5s": {
+      "n_windows": 1,
+      "Wheel_Only": {
+        "mae_mm": 11.57114340178623,
+        "median_mm": 11.57114340178623,
+        "p95_mm": 11.57114340178623,
+        "max_mm": 11.57114340178623
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 11.57114340178623,
+        "median_mm": 11.57114340178623,
+        "p95_mm": 11.57114340178623,
+        "max_mm": 11.57114340178623,
+        "better_gt_1mm": 0,
+        "within_1mm": 1,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 3567.7503285546936,
+        "median_mm": 3567.7503285546936,
+        "p95_mm": 3567.7503285546936,
+        "max_mm": 3567.7503285546936,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 280.22846992421864,
+        "median_mm": 280.22846992421864,
+        "p95_mm": 280.22846992421864,
+        "max_mm": 280.22846992421864,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 4391.348842540689,
+        "median_mm": 4391.348842540689,
+        "p95_mm": 4391.348842540689,
+        "max_mm": 4391.348842540689,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 2060.975245923199,
+        "median_mm": 2060.975245923199,
+        "p95_mm": 2060.975245923199,
+        "max_mm": 2060.975245923199,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 2589.183126871546,
+        "median_mm": 2589.183126871546,
+        "p95_mm": 2589.183126871546,
+        "max_mm": 2589.183126871546,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      }
+    },
+    "high_turn_5s": {
+      "n_windows": 26,
+      "Wheel_Only": {
+        "mae_mm": 51.24922611196469,
+        "median_mm": 40.60220790005815,
+        "p95_mm": 104.60332887329605,
+        "max_mm": 181.9042526522171
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 51.24922611196469,
+        "median_mm": 40.60220790005815,
+        "p95_mm": 104.60332887329605,
+        "max_mm": 181.9042526522171,
+        "better_gt_1mm": 0,
+        "within_1mm": 26,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 6242.088201356904,
+        "median_mm": 6479.263549291057,
+        "p95_mm": 9532.621473203577,
+        "max_mm": 11348.056766507332,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 26
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 76.6311661725856,
+        "median_mm": 62.25172305663182,
+        "p95_mm": 178.56535826577874,
+        "max_mm": 187.06824340445746,
+        "better_gt_1mm": 8,
+        "within_1mm": 1,
+        "worse_gt_1mm": 17
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 1836.468835087268,
+        "median_mm": 1675.130813085906,
+        "p95_mm": 3717.7146751954033,
+        "max_mm": 4597.737615583423,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 26
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 1095.9409937121882,
+        "median_mm": 1091.9763649976658,
+        "p95_mm": 2081.977324343273,
+        "max_mm": 2247.762478848268,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 26
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 1667.3625101929672,
+        "median_mm": 1648.1342682579207,
+        "p95_mm": 2966.901968827929,
+        "max_mm": 4004.951404869951,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 25
+      }
+    },
+    "wheel_accurate_5s_le50mm": {
+      "n_windows": 15,
+      "Wheel_Only": {
+        "mae_mm": 15.946278654300386,
+        "median_mm": 11.622426846963208,
+        "p95_mm": 37.76834365196399,
+        "max_mm": 47.6868685202935
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 15.946278654300386,
+        "median_mm": 11.622426846963208,
+        "p95_mm": 37.76834365196399,
+        "max_mm": 47.6868685202935,
+        "better_gt_1mm": 0,
+        "within_1mm": 15,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 6080.004893228807,
+        "median_mm": 6420.438005174774,
+        "p95_mm": 9387.13942199572,
+        "max_mm": 9613.44483498572,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 15
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 77.99631084137997,
+        "median_mm": 60.942930839741166,
+        "p95_mm": 174.74789782290034,
+        "max_mm": 280.22846992421864,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 14
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 1894.7136837407934,
+        "median_mm": 1785.4618291933384,
+        "p95_mm": 4453.265474453508,
+        "max_mm": 4597.737615583423,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 15
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 1377.295967956457,
+        "median_mm": 1506.3509746803793,
+        "p95_mm": 2069.9062229472647,
+        "max_mm": 2090.745169336751,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 15
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 1932.9522854481381,
+        "median_mm": 1871.9973230569994,
+        "p95_mm": 3305.3535051469594,
+        "max_mm": 4004.951404869951,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 14
+      }
+    },
+    "wheel_slip_5s_gt100mm": {
+      "n_windows": 4,
+      "Wheel_Only": {
+        "mae_mm": 122.91882775268095,
+        "median_mm": 104.57684092024283,
+        "p95_mm": 170.3130872783369,
+        "max_mm": 181.9042526522171
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 122.91882775268095,
+        "median_mm": 104.57684092024283,
+        "p95_mm": 170.3130872783369,
+        "max_mm": 181.9042526522171,
+        "better_gt_1mm": 0,
+        "within_1mm": 4,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 4834.121154347858,
+        "median_mm": 4942.7819953669805,
+        "p95_mm": 5452.77687962391,
+        "max_mm": 5489.377228985122,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 4
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 98.78340420820177,
+        "median_mm": 79.7559631641534,
+        "p95_mm": 174.65967571349526,
+        "max_mm": 187.06824340445746,
+        "better_gt_1mm": 2,
+        "within_1mm": 1,
+        "worse_gt_1mm": 1
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 1642.7591134734275,
+        "median_mm": 1304.5794800710412,
+        "p95_mm": 3153.857722739943,
+        "max_mm": 3446.154392138664,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 4
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 344.95158236408133,
+        "median_mm": 285.87233365738757,
+        "p95_mm": 637.2062748438764,
+        "max_mm": 679.492175630101,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 4
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 791.3148690437001,
+        "median_mm": 839.5279516883511,
+        "p95_mm": 1134.52305554042,
+        "max_mm": 1157.3811796849534,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 4
+      }
+    },
+    "wheel_float_5s_excur20_wheel100": {
+      "n_windows": 0
+    },
+    "fp_guard_active_fraction": 0.0,
+    "fp_guard_fallback_fraction": 1.0,
+    "fp_guard_reason_counts": {
+      "TWO_CH_DISAGREE_DIRECT": 504,
+      "LAG_CONSENSUS_LOW": 3
+    }
+  },
+  "Sha-turn02": {
+    "sequence": "Sha-turn02",
+    "mocap_breaks": 0,
+    "longest_continuous_s": 99.99897503852844,
+    "longest_continuous_signed_err_mm": {
+      "Wheel_Only": -651.8061760647397,
+      "PG_WIF_FP_Guard": -651.8061760647397,
+      "PG_WIF_Ungated": -97604.26880964464,
+      "OE_WIF_Ungated": -1579.9734544980456,
+      "ESKF_ZUPT_NoTilt": -26436.754629489944,
+      "FDI_Bridge_NoTilt": -16565.54694763234,
+      "CF_DZ_NoTilt": -25520.936990376325
+    },
+    "all_5s": {
+      "n_windows": 19,
+      "Wheel_Only": {
+        "mae_mm": 46.99472624064784,
+        "median_mm": 22.010055719860247,
+        "p95_mm": 155.8869836626039,
+        "max_mm": 172.18514080341993
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 46.99472624064784,
+        "median_mm": 22.010055719860247,
+        "p95_mm": 155.8869836626039,
+        "max_mm": 172.18514080341993,
+        "better_gt_1mm": 0,
+        "within_1mm": 19,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 4876.854863700713,
+        "median_mm": 5188.292286483737,
+        "p95_mm": 6387.984316474928,
+        "max_mm": 6391.574380077036,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 19
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 82.67415411014707,
+        "median_mm": 68.3815353609225,
+        "p95_mm": 188.60351640213463,
+        "max_mm": 240.07350611695347,
+        "better_gt_1mm": 3,
+        "within_1mm": 1,
+        "worse_gt_1mm": 15
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 1848.2298302091688,
+        "median_mm": 1361.0764807286505,
+        "p95_mm": 5434.478772894327,
+        "max_mm": 5476.27344519956,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 18
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 898.5109292588342,
+        "median_mm": 728.9309873876716,
+        "p95_mm": 1881.4682252642854,
+        "max_mm": 2587.6771130125126,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 18
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 1252.589367134854,
+        "median_mm": 1161.886753302555,
+        "p95_mm": 2406.8345009003683,
+        "max_mm": 3169.2438358328673,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 18
+      }
+    },
+    "low_turn_5s": {
+      "n_windows": 0
+    },
+    "high_turn_5s": {
+      "n_windows": 19,
+      "Wheel_Only": {
+        "mae_mm": 46.99472624064784,
+        "median_mm": 22.010055719860247,
+        "p95_mm": 155.8869836626039,
+        "max_mm": 172.18514080341993
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 46.99472624064784,
+        "median_mm": 22.010055719860247,
+        "p95_mm": 155.8869836626039,
+        "max_mm": 172.18514080341993,
+        "better_gt_1mm": 0,
+        "within_1mm": 19,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 4876.854863700713,
+        "median_mm": 5188.292286483737,
+        "p95_mm": 6387.984316474928,
+        "max_mm": 6391.574380077036,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 19
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 82.67415411014707,
+        "median_mm": 68.3815353609225,
+        "p95_mm": 188.60351640213463,
+        "max_mm": 240.07350611695347,
+        "better_gt_1mm": 3,
+        "within_1mm": 1,
+        "worse_gt_1mm": 15
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 1848.2298302091688,
+        "median_mm": 1361.0764807286505,
+        "p95_mm": 5434.478772894327,
+        "max_mm": 5476.27344519956,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 18
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 898.5109292588342,
+        "median_mm": 728.9309873876716,
+        "p95_mm": 1881.4682252642854,
+        "max_mm": 2587.6771130125126,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 18
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 1252.589367134854,
+        "median_mm": 1161.886753302555,
+        "p95_mm": 2406.8345009003683,
+        "max_mm": 3169.2438358328673,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 18
+      }
+    },
+    "wheel_accurate_5s_le50mm": {
+      "n_windows": 14,
+      "Wheel_Only": {
+        "mae_mm": 17.62160874066064,
+        "median_mm": 17.830306116712563,
+        "p95_mm": 36.65891176864161,
+        "max_mm": 44.76630260023376
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 17.62160874066064,
+        "median_mm": 17.830306116712563,
+        "p95_mm": 36.65891176864161,
+        "max_mm": 44.76630260023376,
+        "better_gt_1mm": 0,
+        "within_1mm": 14,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 5084.673797970283,
+        "median_mm": 5377.158661214563,
+        "p95_mm": 6388.981556364402,
+        "max_mm": 6391.574380077036,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 14
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 66.98091136820052,
+        "median_mm": 52.88748712465076,
+        "p95_mm": 146.6743777262709,
+        "max_mm": 240.07350611695347,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 13
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 2178.6871093692507,
+        "median_mm": 1425.8691926667639,
+        "p95_mm": 5446.088404090226,
+        "max_mm": 5476.27344519956,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 14
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 1128.57821955035,
+        "median_mm": 1317.4923209396984,
+        "p95_mm": 2077.637360749905,
+        "max_mm": 2587.6771130125126,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 14
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 1475.423954006312,
+        "median_mm": 1509.9539484267307,
+        "p95_mm": 2618.6148717149526,
+        "max_mm": 3169.2438358328673,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 14
+      }
+    },
+    "wheel_slip_5s_gt100mm": {
+      "n_windows": 4,
+      "Wheel_Only": {
+        "mae_mm": 147.61349234241152,
+        "median_mm": 153.21466988396242,
+        "p95_mm": 169.4687812799506,
+        "max_mm": 172.18514080341993
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 147.61349234241152,
+        "median_mm": 153.21466988396242,
+        "p95_mm": 169.4687812799506,
+        "max_mm": 172.18514080341993,
+        "better_gt_1mm": 0,
+        "within_1mm": 4,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 4479.387585640805,
+        "median_mm": 4999.073995473406,
+        "p95_mm": 5295.901093913502,
+        "max_mm": 5334.791743513822,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 4
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 153.0034079930665,
+        "median_mm": 158.67431138823122,
+        "p95_mm": 180.46050703960228,
+        "max_mm": 182.8846286560438,
+        "better_gt_1mm": 1,
+        "within_1mm": 1,
+        "worse_gt_1mm": 2
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 813.4176905190147,
+        "median_mm": 746.0537078933794,
+        "p95_mm": 1558.1681740620002,
+        "max_mm": 1643.7506234990033,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 3
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 253.54855444342365,
+        "median_mm": 287.14865722279046,
+        "p95_mm": 426.14732539575203,
+        "max_mm": 430.90730568088475,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 3
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 718.465866609416,
+        "median_mm": 849.2310695732913,
+        "p95_mm": 1014.6141760279372,
+        "max_mm": 1022.3044766898274,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 3
+      }
+    },
+    "wheel_float_5s_excur20_wheel100": {
+      "n_windows": 0
+    },
+    "fp_guard_active_fraction": 0.0,
+    "fp_guard_fallback_fraction": 1.0,
+    "fp_guard_reason_counts": {
+      "TWO_CH_DISAGREE_DIRECT": 475,
+      "LAG_CONSENSUS_LOW": 3
+    }
+  },
+  "Varying-illu02": {
+    "sequence": "Varying-illu02",
+    "mocap_breaks": 0,
+    "longest_continuous_s": 146.04871773719788,
+    "longest_continuous_signed_err_mm": {
+      "Wheel_Only": -128.82265381426987,
+      "PG_WIF_FP_Guard": -128.82265381426987,
+      "PG_WIF_Ungated": -14537.07594084504,
+      "OE_WIF_Ungated": -272.5530053966795,
+      "ESKF_ZUPT_NoTilt": 3288.991789059386,
+      "FDI_Bridge_NoTilt": -5762.9129819879745,
+      "CF_DZ_NoTilt": -5125.998852003817
+    },
+    "all_5s": {
+      "n_windows": 29,
+      "Wheel_Only": {
+        "mae_mm": 21.55774377516058,
+        "median_mm": 14.224356327409623,
+        "p95_mm": 69.44060086648419,
+        "max_mm": 87.21701487038217
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 21.55774377516058,
+        "median_mm": 14.224356327409623,
+        "p95_mm": 69.44060086648419,
+        "max_mm": 87.21701487038217,
+        "better_gt_1mm": 0,
+        "within_1mm": 29,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 633.7410611964159,
+        "median_mm": 559.8791270475303,
+        "p95_mm": 1545.511512395174,
+        "max_mm": 2086.425612038085,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 28
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 20.089929499817384,
+        "median_mm": 9.781508024181676,
+        "p95_mm": 83.46137642041938,
+        "max_mm": 91.61414823637324,
+        "better_gt_1mm": 12,
+        "within_1mm": 5,
+        "worse_gt_1mm": 12
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 435.8087532321386,
+        "median_mm": 282.23990784752823,
+        "p95_mm": 1309.2955435219974,
+        "max_mm": 2285.2325396042907,
+        "better_gt_1mm": 1,
+        "within_1mm": 1,
+        "worse_gt_1mm": 27
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 461.39912484873537,
+        "median_mm": 440.3795091152133,
+        "p95_mm": 1006.0628750548963,
+        "max_mm": 1266.4889583187814,
+        "better_gt_1mm": 0,
+        "within_1mm": 2,
+        "worse_gt_1mm": 27
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 383.9921586722219,
+        "median_mm": 323.55920160720416,
+        "p95_mm": 869.4800937267963,
+        "max_mm": 1088.244198451328,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 28
+      }
+    },
+    "low_turn_5s": {
+      "n_windows": 1,
+      "Wheel_Only": {
+        "mae_mm": 51.78996006507259,
+        "median_mm": 51.78996006507259,
+        "p95_mm": 51.78996006507259,
+        "max_mm": 51.78996006507259
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 51.78996006507259,
+        "median_mm": 51.78996006507259,
+        "p95_mm": 51.78996006507259,
+        "max_mm": 51.78996006507259,
+        "better_gt_1mm": 0,
+        "within_1mm": 1,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 881.1823133609978,
+        "median_mm": 881.1823133609978,
+        "p95_mm": 881.1823133609978,
+        "max_mm": 881.1823133609978,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 0.4881568099381184,
+        "median_mm": 0.4881568099381184,
+        "p95_mm": 0.4881568099381184,
+        "max_mm": 0.4881568099381184,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 0
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 944.9563744972356,
+        "median_mm": 944.9563744972356,
+        "p95_mm": 944.9563744972356,
+        "max_mm": 944.9563744972356,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 641.9138651268113,
+        "median_mm": 641.9138651268113,
+        "p95_mm": 641.9138651268113,
+        "max_mm": 641.9138651268113,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 509.36728572864513,
+        "median_mm": 509.36728572864513,
+        "p95_mm": 509.36728572864513,
+        "max_mm": 509.36728572864513,
+        "better_gt_1mm": 0,
+        "within_1mm": 0,
+        "worse_gt_1mm": 1
+      }
+    },
+    "high_turn_5s": {
+      "n_windows": 28,
+      "Wheel_Only": {
+        "mae_mm": 20.47802176480658,
+        "median_mm": 14.206234827428489,
+        "p95_mm": 70.56884989192746,
+        "max_mm": 87.21701487038217
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 20.47802176480658,
+        "median_mm": 14.206234827428489,
+        "p95_mm": 70.56884989192746,
+        "max_mm": 87.21701487038217,
+        "better_gt_1mm": 0,
+        "within_1mm": 28,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 624.9038736191093,
+        "median_mm": 552.7643856933191,
+        "p95_mm": 1556.4150606972196,
+        "max_mm": 2086.425612038085,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 27
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 20.789992810170215,
+        "median_mm": 9.90619146748486,
+        "p95_mm": 83.86491378028694,
+        "max_mm": 91.61414823637324,
+        "better_gt_1mm": 11,
+        "within_1mm": 5,
+        "worse_gt_1mm": 12
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 417.62490961552794,
+        "median_mm": 256.53023517794645,
+        "p95_mm": 1318.1735640049646,
+        "max_mm": 2285.2325396042907,
+        "better_gt_1mm": 1,
+        "within_1mm": 1,
+        "worse_gt_1mm": 26
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 454.9521698388041,
+        "median_mm": 422.8765859857849,
+        "p95_mm": 1015.255208415392,
+        "max_mm": 1266.4889583187814,
+        "better_gt_1mm": 0,
+        "within_1mm": 2,
+        "worse_gt_1mm": 26
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 379.51447556306397,
+        "median_mm": 309.04040282856295,
+        "p95_mm": 876.6563317225388,
+        "max_mm": 1088.244198451328,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 27
+      }
+    },
+    "wheel_accurate_5s_le50mm": {
+      "n_windows": 24,
+      "Wheel_Only": {
+        "mae_mm": 12.486565280456716,
+        "median_mm": 10.905992557844911,
+        "p95_mm": 30.059563973364856,
+        "max_mm": 33.24038803100848
+      },
+      "PG_WIF_FP_Guard": {
+        "mae_mm": 12.486565280456716,
+        "median_mm": 10.905992557844911,
+        "p95_mm": 30.059563973364856,
+        "max_mm": 33.24038803100848,
+        "better_gt_1mm": 0,
+        "within_1mm": 24,
+        "worse_gt_1mm": 0
+      },
+      "PG_WIF_Ungated": {
+        "mae_mm": 562.7479898617349,
+        "median_mm": 478.5355659651177,
+        "p95_mm": 1413.915602160851,
+        "max_mm": 1632.7398988115397,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 23
+      },
+      "OE_WIF_Ungated": {
+        "mae_mm": 13.886288939287965,
+        "median_mm": 8.262343468575637,
+        "p95_mm": 33.62667814972014,
+        "max_mm": 86.6896752993598,
+        "better_gt_1mm": 9,
+        "within_1mm": 4,
+        "worse_gt_1mm": 11
+      },
+      "ESKF_ZUPT_NoTilt": {
+        "mae_mm": 403.4464902528985,
+        "median_mm": 214.7117199061522,
+        "p95_mm": 1138.3387085407323,
+        "max_mm": 2285.2325396042907,
+        "better_gt_1mm": 0,
+        "within_1mm": 1,
+        "worse_gt_1mm": 23
+      },
+      "FDI_Bridge_NoTilt": {
+        "mae_mm": 434.58761684235924,
+        "median_mm": 362.02028492726504,
+        "p95_mm": 1052.0245418573736,
+        "max_mm": 1266.4889583187814,
+        "better_gt_1mm": 0,
+        "within_1mm": 2,
+        "worse_gt_1mm": 22
+      },
+      "CF_DZ_NoTilt": {
+        "mae_mm": 351.3612405979814,
+        "median_mm": 291.20687203001125,
+        "p95_mm": 877.7393702425518,
+        "max_mm": 1088.244198451328,
+        "better_gt_1mm": 1,
+        "within_1mm": 0,
+        "worse_gt_1mm": 23
+      }
+    },
+    "wheel_slip_5s_gt100mm": {
+      "n_windows": 0
+    },
+    "wheel_float_5s_excur20_wheel100": {
+      "n_windows": 0
+    },
+    "fp_guard_active_fraction": 0.0,
+    "fp_guard_fallback_fraction": 1.0,
+    "fp_guard_reason_counts": {
+      "TWO_CH_DISAGREE_DIRECT": 675,
+      "LAG_CONSENSUS_LOW": 3
+    }
+  }
+}

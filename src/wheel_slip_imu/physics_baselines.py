@@ -38,14 +38,14 @@ except ImportError:  # pragma: no cover - scipy only needed for optional refitti
 from .aligned_physics import wheel_velocity
 
 PRIMARY_MODELS = (
-    "P1_no_tilt",
-    "P1_with_tilt",
-    "P2_no_tilt",
-    "P2_with_tilt",
-    "P3_no_tilt",
-    "P3_with_tilt",
+    "CF_DZ_NoTilt",
+    "CF_DZ_Tilt",
+    "ESKF_ZUPT_NoTilt",
+    "ESKF_ZUPT_Tilt",
+    "FDI_Bridge_NoTilt",
+    "FDI_Bridge_Tilt",
 )
-ALL_PHYSICS_MODELS = PRIMARY_MODELS + ("P2pos_with_tilt",)
+ALL_PHYSICS_MODELS = PRIMARY_MODELS + ("ESKF_Pos_Tilt",)
 
 V_REST = 1.0   # mm/s rest wheel-speed gate (same convention as archived KF2/KF3/INNOV)
 D_REST = 5.0   # mm/s rest IMU-increment gate
@@ -871,15 +871,15 @@ def fit_model(model_name: str, training_cases: list[dict]) -> dict:
 
 
 def predict_model(model_name: str, x: dict, cfg: dict, return_debug: bool = False):
-    """Run strictly causal inference for any WS2 physical baseline on `read_case` input `x`."""
+    """Run strictly causal inference for any classical aligned-clock physical baseline."""
     st = extract_aligned_imu_stream(x, cfg["gains"], cfg["beta"])
-    if model_name.startswith("P1_"):
+    if model_name.startswith(("CF_DZ_", "P1_")):
         return run_p1_stream(st, cfg["params"])
-    if model_name.startswith("P2_"):
+    if model_name.startswith(("ESKF_ZUPT_", "P2_")):
         return run_p2_vel_stream(st, cfg["params"], return_debug=return_debug)
-    if model_name.startswith("P2pos_"):
+    if model_name.startswith(("ESKF_Pos_", "P2pos_")):
         return run_p2_pos_stream(st, cfg["params"], return_debug=return_debug)
-    if model_name.startswith("P3_"):
+    if model_name.startswith(("FDI_Bridge_", "P3_")):
         return run_p3_stream(st, cfg["params"])
     raise ValueError(f"Unknown physical baseline: {model_name}")
 

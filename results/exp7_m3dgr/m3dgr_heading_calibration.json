@@ -1,0 +1,12 @@
+{
+  "calibration_sequence": "Wheel-float01",
+  "heading_offset_rad": -3.06066831150192,
+  "heading_offset_deg": -175.36337673849198,
+  "straight_nonoverlapping_200ms_intervals": 160,
+  "directional_resultant": 0.8614766418000704,
+  "unaltered_header_zero_offset_correlation": 0.9958254555527853,
+  "gyro_peak_offset_seconds_sensor_minus_mocap": 0.02,
+  "peak_correlation": 0.9960889158033711,
+  "applied_time_offset_s": 0.0,
+  "marker_to_wheel_lever_arm": "unknown; score marker longitudinal motion, separately report low-yaw windows"
+}

@@ -1,18 +1,22 @@
 cff-version: 1.2.0
-title: "Wheel-Slip-IMU-Fusion: Causal Transaction-Clock Wheel-Inertial Displacement Estimation with Fail-Passive Safety Interlock"
-message: "If you use this code, frozen models, or benchmark data, please cite this repository."
+title: "Wheel-Slip-IMU-Fusion: Physics-Guided Causal Wheel-Inertial Displacement Estimation (PG-WIF) with a Fail-Passive Estimation Guard (FP-Guard)"
+message: "If you use this code, frozen models, or benchmark data, please cite this repository and the archived Zenodo dataset."
 type: software
 authors:
   - family-names: Shi
     given-names: Xinrui
 repository-code: "https://github.com/xar2003/wheel-slip-imu-fusion"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24855169"
+    description: "Zenodo archive of rail measurements, calibration records, and verification artifacts"
 license: MIT
-version: "2.0.0"
-date-released: "2026-12-04"
+version: "2.2.0"
+date-released: "2026-12-05"
 keywords:
-  - wheel-inertial fusion
-  - wheel slip estimation
-  - displacement metrology
+  - wheel-inertial sensor fusion
+  - wheel-slip compensation
+  - causal transaction-clock alignment
+  - fail-passive estimation guard
   - asynchronous telemetry
-  - fail-passive safety interlock
-  - IMU sensor fusion
+  - linear rail metrology

@@ -1,7 +1,6 @@
-"""Causal, physical, interlock, and cross-implementation invariant tests."""
+"""Causal, physical, FP-Guard interlock, and pure-NumPy sidecar invariant tests."""
 from __future__ import annotations
 
-import json
 import os
 import sys
 import unittest
@@ -19,14 +18,14 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from wheel_slip_imu.models_frozen import load_frozen_configs, predict_replay_dict
 from wheel_slip_imu import fail_passive_interlock as FPI
-from wheel_slip_imu import pi_c3_sidecar as PCS
+from wheel_slip_imu import realtime_sidecar as RTS
 
 
 class TestCausalAndSafetyInvariants(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.configs = load_frozen_configs(REPO_ROOT / "weights")
-        cls.blind_dir = REPO_ROOT / "data" / "ch28_blind_eval" / "blind_inputs"
+        cls.blind_dir = REPO_ROOT / "data" / "exp4_prospective_blind_benchmark" / "blind_inputs"
         cls.sample_ids = ("R0001", "R0050", "R0120")
         cls.samples = {}
         for rid in cls.sample_ids:
@@ -44,7 +43,15 @@ class TestCausalAndSafetyInvariants(unittest.TestCase):
         return out
 
     def test_strict_causal_prefix_invariance(self) -> None:
-        models = ("C3_gated_b1_tuned", "C3_ungated", "C2_gated_b1_tuned", "C2_wheel", "AG5", "P1_with_tilt", "P3_with_tilt")
+        models = (
+            "PG_WIF_FP_Guard",
+            "PG_WIF_Ungated",
+            "OE_WIF_FP_Guard",
+            "Wheel_MLP",
+            "Sync_WIF",
+            "CF_DZ_Tilt",
+            "FDI_Bridge_Tilt",
+        )
         z = self.samples["R0001"]
         cut = len(z["q_abs"]) // 2
         z_pre = self._truncate(z, cut)
@@ -54,13 +61,13 @@ class TestCausalAndSafetyInvariants(unittest.TestCase):
             diff = float(np.max(np.abs(y_full[:cut] - y_pre)))
             self.assertLess(diff, 1e-12, f"Prefix invariance violated for {m}: {diff}")
 
-    def test_c2_wheel_exact_imu_invariance(self) -> None:
+    def test_wheel_mlp_exact_imu_invariance(self) -> None:
         z = self.samples["R0050"]
         z_pert = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in z.items()}
         for k in ("I", "J", "map_lag_dv", "direct_dv"):
             z_pert[k] = np.zeros_like(z_pert[k])
-        y0 = predict_replay_dict("C2_wheel", z, self.configs)["y"]
-        y1 = predict_replay_dict("C2_wheel", z_pert, self.configs)["y"]
+        y0 = predict_replay_dict("Wheel_MLP", z, self.configs)["y"]
+        y1 = predict_replay_dict("Wheel_MLP", z_pert, self.configs)["y"]
         self.assertEqual(float(np.max(np.abs(y0 - y1))), 0.0)
 
     def test_zero_imu_degeneration_to_wheel(self) -> None:
@@ -73,14 +80,14 @@ class TestCausalAndSafetyInvariants(unittest.TestCase):
         z_no_imu["I"] = np.full_like(z["I"], np.nan)
         z_no_imu["J"] = np.full_like(z["J"], np.nan)
         z_no_imu["valid"] = np.zeros_like(z["valid"], dtype=bool)
-        for m in ("C3_ungated", "P3_with_tilt"):
+        for m in ("PG_WIF_Ungated", "FDI_Bridge_Tilt"):
             y = predict_replay_dict(m, z_no_imu, self.configs)["y"]
-            self.assertEqual(float(np.max(np.abs(y - z["w"]))), 0.0, f"{m} did not degenerate to Wheel without IMU")
+            self.assertEqual(float(np.max(np.abs(y - z["w"]))), 0.0, f"{m} did not degenerate to Wheel_Only without IMU")
 
-    def test_interlock_receipt_validation_and_passive_zero_emission(self) -> None:
+    def test_fp_guard_receipt_validation_and_passive_zero_emission(self) -> None:
         for rid in self.sample_ids:
             z = self.samples[rid]
-            res = predict_replay_dict("C3_gated_b1_tuned", z, self.configs)
+            res = predict_replay_dict("PG_WIF_FP_Guard", z, self.configs)
             val = FPI.validate_receipt_sequence(
                 res["receipts"],
                 expected_pi_boot=str(z["pi_boot_token"]),
@@ -96,10 +103,10 @@ class TestCausalAndSafetyInvariants(unittest.TestCase):
                     self.assertFalse(r["residual_mlp_emit"])
 
     def test_pure_numpy_sidecar_bundle_bit_exact_parity(self) -> None:
-        bundle = PCS.read_json(REPO_ROOT / "weights" / "sidecar" / "c3_frozen_bundle.json")
+        bundle = RTS.read_json(REPO_ROOT / "weights" / "sidecar" / "pg_wif_fp_guard_bundle.json")
         z = self.samples["R0120"]
-        ref_y = predict_replay_dict("C3_ungated", z, self.configs)["y"]
-        eng = PCS.IncrementalC3Engine(bundle["c3_members"])
+        ref_y = predict_replay_dict("PG_WIF_Ungated", z, self.configs)["y"]
+        eng = RTS.IncrementalC3Engine(bundle["c3_members"])
         got_y = np.empty(len(z["w"]), dtype=np.float64)
         for k in range(len(z["w"])):
             tick = {

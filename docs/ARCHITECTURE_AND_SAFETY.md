@@ -1,45 +1,44 @@
-# Architecture, Causal Signal Model, and Fail-Passive Safety Interlock
+# Architecture, Causal Signal Model, and Fail-Passive Estimation Guard (`PG-WIF + FP-Guard`)
 
 ## 1. Measurement System & Asynchronous Telemetry Model
 
 The single-axis 1 m linear rail testbed integrates three independent measurement subsystems:
-1. **Wheel Encoder (`ES3` Servo Drive over Modbus RTU)**: High-resolution incremental encoder counts sampled via polling transactions (`t_tx`, `t_rx` host monotonic timestamps).
-2. **Tri-IMU Array (`ESP32` over 2.4 GHz Wi-Fi UDP/TCP)**: Three rigidly mounted 6-axis IMUs (`ch0`, `ch1`, `ch2`) transmitting time-stamped linear accelerations and angular rates, calibrated offline for rail-axis projection, gain, and inter-channel lag (`weights/calibration/tri_imu_calibration_F0.json`).
-3. **Reference Laser Distance Sensor (`Siemens S7-1200 G2` PLC V2)**: Used **exclusively** for offline ground-truth metrology and pre-motion static calibration—never fed into any estimator at runtime.
+1. **Wheel Encoder (ES3 Servo Drive over Modbus RTU)**: High-resolution incremental encoder (`131,072 counts/rev`) sampled via polling transactions (`t_tx`, `t_rx` host monotonic timestamps on a 5 Hz release grid; transaction midpoint $s_k = (t_{\mathrm{tx},k} + t_{\mathrm{rx},k})/2$).
+2. **Wireless Tri-IMU Array (ESP32-S3 over 2.4 GHz Wi-Fi)**: Three rigidly mounted 6-axis IMUs (hardware `CH1–CH3` mapped to software `ch0–ch2`, $\approx 100.0\text{--}100.3\,\mathrm{Hz}$/ch), calibrated offline for rail-axis projection, dimensional sensitivity (`1.15997`, `1.12562`, `1.15469 mm s^-2 count^-1`), and 20 ms inter-channel lag (`weights/calibration/tri_imu_axis_gain_calibration.json`), plus dimensionless $D_{\mathrm{dev}}$-fitted channel trims `(1.0339, 1.0621, 1.0420)`.
+3. **Reference Atomic Laser Distance Sensor (SICK DL100 + Siemens S7-1200 G2)**: Used exclusively for offline stopping evaluation and static calibration — never fed into any online estimator.
 
-### PLC V2 3-Phase Atomic Ring-Buffer Protocol (`src/wheel_slip_imu/hardware/ch27_capture_v2.py`)
+### Atomic Ring-Buffer Laser Protocol (`src/wheel_slip_imu/hardware/daq_capture_atomic_laser.py`)
 
-To prevent torn reads between asynchronous PLC scan cycles and external HTTP/Web-API polling, the S7-1200 G2 `LaserTelemetryV2` DB maintains a 64-slot ring buffer guarded by a 3-phase sequence protocol (`seq_start`, payload `{laser_mm, scan_counter, plc_utc_ns}`, `seq_end`). Any record where `seq_start != seq_end` or `seq` wraps during read is rejected at capture time. Across the post-calibration campaign, this protocol achieved **`0 / 40,081`** same-scan mismatches.
-
----
-
-## 2. Causal Transaction-Clock Alignment (`aligned_physics.py`, `observer_innov.py`)
-
-Standard uniform resampling introduces non-causal lookahead or skew under Modbus polling jitter and wireless Wi-Fi bursts. Instead, every estimator operates strictly on the **causal transaction-clock grid**:
-- Each tick `k` is anchored to a completed wheel-encoder transaction with strictly causal ingress watermark `t_cutoff[k]`.
-- Tri-IMU streams are projected onto the calibrated rail axis and summarized over each transaction interval via causal zero-order-hold (ZOH) moments (`acc_mean`, `acc_std`, inter-IMU disagreement, and packet freshness/age) using only packets received before `t_cutoff[k]`.
-- Lagged kinematic innovations (`observer_innov.py`) compare wheel-derived velocity/acceleration differences against ZOH inertial increments to isolate wheel slip (`S0`, `S1–S6`) and wheel pause/lock (`P0`, `P1–P5`) from legitimate acceleration/deceleration transients (e.g., two-stage speed transitions `HD±`, `HX±`, `HA±`).
+To eliminate torn reads between asynchronous PLC scan cycles and external polling (observed in `886 / 1,950 = 45.4%` legacy reads in `Exp-2`), the S7-1200 G2 maintains a 64-slot ring buffer guarded by matching 3-phase sequence tokens (`seq_start`, payload `{laser_mm, scan_counter, plc_utc_ns}`, `seq_end`). Across `Exp-3` and `Exp-4`, this protocol achieved **0 / 40,081** same-scan mismatches (`1,953` static + `37,309` primary motion + `819` retained first-attempt sensitivity capture), zero read retries, and zero stale-token flags.
 
 ---
 
-## 3. Frozen `C3` Estimator (`models_frozen.py`, `weights/C3/`)
+## 2. Causal Transaction-Clock Alignment & `DABO` (`aligned_physics.py`, `fail_passive_interlock.py`)
 
-`C3` is a 5-seed ensemble (`seeds = 7, 11, 23, 31, 42`) of compact causal neural residual estimators exported directly to JSON weight matrices (`115.7 KB` consolidated in `weights/sidecar/c3_frozen_bundle.json`) and evaluated purely in NumPy (`float64`):
-- **Output parameterization**: Predicts bounded incremental slip compensation `Δc[k]` added to raw wheel displacement `w[k]`, ensuring zero drift when the carriage is stationary or nominal (`H` healthy false compensation `park MAE = 0.010 mm`, `full max = 0.265 mm`).
-- **Training provenance**: Trained exclusively on the 17 pre-calibration `B1` legs with multi-fault augmentation (`S0/P0` + `S1–S6` + `P1–P5`) and completely frozen prior to rail realignment and Ch.27 data collection.
+Every estimator operates strictly on causal arrivals ($u_{c,\ell} \le q_k$) aligned to deduplicated wheel transaction intervals $[s_{p(k)}, s_k]$:
+- **Exact ZOH Moments**: Velocity impulse $I_c$ and first displacement moment $J_c$ over consecutive deduplicated intervals form the 1-tick lag branch ($\rho \ge 0.55$, 25 ms freshness) and zero-lag direct branch.
+- **Tightest-Pair Tri-IMU Consensus**: Among $\ge 2$ supported lag channels, the tightest agreeing pair $(i, j)$ provides consensus trust $\tau_k \in [0,1]$ and conservative signed agreement residual $r_k$ ($r_{\mathrm{eff},k} = \tau_k r_k$).
+- **Multi-Span Kinematic Innovation ($m \in \{2, 3\}$)**: Local median-IMU velocity differences $r_{m,k}$ and rest-reset leaky levels $L_{m,k}$ ($\tau_{\mathrm{span}} = 1.0\,\mathrm{s}$).
+- **Dynamically Anchored Bias Observer (`DABO`)**: A 3-regime causal velocity-bias observer that accumulates $r_{\mathrm{eff},k}$ during dynamic transients ($\tau_{\mathrm{dyn}} = 15.0\,\mathrm{s}$, quiet hold $0.25\,\mathrm{s}$), decays during quiet cruise ($\tau_{\mathrm{cruise}} = 0.2\,\mathrm{s}$), resets at verified rest, and latches off on moving lag dropout ($\mathcal{B}_k$). Converting $b_{\mathrm{anc},k}$ over the capped lag interval $\Delta t_{\mathrm{lag},k} = \min(h_e, 0.5\,\mathrm{s})$ gives the physical displacement increment $b_{\mathrm{disp},k} = b_{\mathrm{anc},k}\,\Delta t_{\mathrm{lag},k}$ (zero when no valid lag interval exists).
+- **52-D Dual Causal Feature Tensors**: Signed kinematics $\mathbf{U}_k \in \mathbb{R}^{28}$ (`13` wheel + `8` innovation, including $U_{18} = \tau_k \bar{u}_{ij}/\mathrm{ref}$ + `4` multi-span + `3` `DABO`) and travel-reversal-invariant context $\mathbf{E}_k \in \mathbb{R}^{24}$.
 
 ---
 
-## 4. `WS6-fail-passive-1` Outer Safety Interlock (`fail_passive_interlock.py`)
+## 3. Frozen Dual-Head Ensemble: `PG-WIF` (`models_frozen.py`, `weights/pg_wif/`)
 
-Data-driven inertial compensators can emit large false corrections when upstream communication contracts degrade (e.g., clock shifts, wireless bursts, or multi-IMU blackouts). `FailPassiveInterlockWrapper` enforces **13 deterministic runtime triggers** grouped into four classes:
+`PG-WIF` is a 5-seed pure-NumPy ensemble (`seeds = 7, 11, 23, 31, 42`, serialized with calibration and wheel scale into a **115.7 kB** JSON bundle `weights/sidecar/pg_wif_fp_guard_bundle.json`) trained on `D_dev` (17 pre-realignment legs) and frozen before `Exp-4`:
+- **Head A — Sign-Equivariant Odd/Even Residual MLP**: Projects $\widetilde{\mathbf{U}}_k$ ($28 \to 16$) and $\widetilde{\mathbf{E}}_k$ ($24 \to 16$) through anti-symmetric pathways $\mathbf{h}^\pm = \tanh(\pm\mathbf{u}_h + \mathbf{e}_h)$ to guarantee exact algebraic sign equivariance $f_A(-\mathbf{U}, \mathbf{E}) = -f_A(\mathbf{U}, \mathbf{E})$.
+- **Head B — Physics-Gated `DABO` Bias Head**: Applies a learned squared-sigmoid confidence gate $g_{\mathrm{phys}}$ driven by $(E_{23}, \mathrm{snr}_{\mathrm{ep}}, E_{11})$ directly to $b_{\mathrm{disp},k}$ ($\alpha_{\mathrm{phys}} = 1.0$, omitting the wheel-displacement multiplier $\mathrm{scale}_k$ so lockup recovery persists when $\Delta w_k \to 0$).
+- **Ensemble Average**: $\Delta c_{\mathrm{raw},k} = \frac{1}{5}\sum_{j=1}^{5} (\Delta c_{\mathrm{MLP},k}^{(j)} + \Delta c_{\mathrm{phys},k}^{(j)})$.
 
-1. **Ingress & Completeness Guards**: `INGRESS_WATERMARK_UNAVAILABLE`, missing or non-monotonic transaction timestamps, and insufficient active IMU channel count (`active_imu_channels < 2`).
-2. **Clock-Alignment Envelope (`|Δt| ≤ 15 ms`)**: Detects host/IMU timestamp drift or out-of-envelope clock shifts; outside `±15 ms`, the wrapper latches `100%` of samples (`0 / 720` breaches on `shift_outside_15ms`).
-3. **Wireless Delay & Backlog Guards**: Monitors IMU packet age, burst backlog arrival, and post-blackout recovery windows to prevent stale acceleration impulses from being integrated after a dropout (`0 / 360` wireless breaches, `0 / 1,728` blackout breaches, `0 / 648` compound breaches).
-4. **Hysteresis & Fail-Passive Fallback**: When any guard triggers, compensation emission is gated (`Δc_emitted = 0`) and the published estimate falls back monotonically to wheel odometry (`y[k] = w[k]`) until clean re-arm conditions are satisfied.
+---
 
-### Production vs. Experimental Deployment Architecture
+## 4. `FP-Guard` Pre-Publication Estimation Guard (`fail_passive_interlock.py`)
 
-- **Intended Production Deployment**: Industrial PC (IPC) receiving encoder and IMU frames over in-memory shared queues / industrial fieldbus, executing the pure-NumPy (or C/C++ port) `C3 + Interlock` step inline in `< 1 ms` on x86_64.
-- **Experimental Hardware Sidecar (`pi_c3_sidecar.py`)**: Verified on a Raspberry Pi 4B (`aarch64`, 1.8 GHz) using cross-process JSONL log tailing and per-tick `os.fsync()` receipts strictly to establish bit-exact (`0.000e+00 mm`) real-time audit provenance without touching the safety-critical acquisition process.
+`FailPassiveInterlockWrapper` enforces **13 pre-publication quality contracts** grouped into four classes:
+1. **Integrity & Boot (4)**: `BOOT_MISMATCH`, `CUTOFF_INVALID`, `WHEEL_INVALID`, `INGRESS_WATERMARK_UNAVAILABLE` (Bit 3).
+2. **Clock-Shift Envelope (1)**: `CLOCK_SHIFT` ($|\Delta t_{\mathrm{shift}}| > 15.0\,\mathrm{ms}$, 50 ppm drift bound; `0 / 720` out-of-envelope breaches in `Exp-5`).
+3. **Wireless Gap & Backlog (5)**: `< 2` fresh channels, sequence hole, `> 8%` slow frames (`> 200 ms` over 5 releases vs. `> 100 ms` over 1 release for fixed-spec), hard arrival age `> 350 ms` (vs. `> 600 ms`), or unknown timing (`0 / 360` Wi-Fi, `0 / 648` compound, and `0 / 1,728` blackout breaches in `Exp-5`).
+4. **Tri-IMU Consensus (3)**: `< 2` eligible lag channels (exempting isolated rest repeats under proposed calibration), or two-channel lag/direct disagreement `> 16.0 mm/s`.
+
+A **3-state stationary re-anchor FSM** (`ACTIVE` → `PASSIVE_LATCHED` → `ARMED_AT_ANCHOR` → `ACTIVE`) holds the accumulated correction zero-jump ($\Delta C_{\mathrm{emit},k} = 0$, $y_k = w_k - C_{\mathrm{last}}$, no catch-up; `NaN` on `WHEEL_INVALID`) whenever latched, accompanied by a 20-field verification receipt. Re-arming requires **5 consecutive clear stationary releases** with fresh wheel transactions, $|v_w| \le 1.0\,\mathrm{mm\,s^{-1}}$, $\ge 2$ eligible lag channels, and **$|\tilde{u}_{k,c}| \le 3.0\,\mathrm{mm\,s^{-1}}$ on every eligible channel**.

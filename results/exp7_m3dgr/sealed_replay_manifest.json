@@ -1,0 +1,1047 @@
+{
+  "protocol": "Exp-7 Frozen Cross-Platform Replay on M3DGR (zero retraining, zero mocap read)",
+  "frozen_model_entrypoint": "MST_Wheel_Slip_Public_Repo/src/wheel_slip_imu/models_frozen.py:predict_replay_dict",
+  "static_bias_source": "01_sensor_calibration.json",
+  "sequences": {
+    "Wheel-float01": {
+      "role": "indoor_wheel_float_static_cal_origin",
+      "sensor_npz_sha256": "943968d0d5d5b34c2143de25f0091702efb6e9f41b055adcbefe738ba720d99b",
+      "sealed_pred_npz": "Wheel-float01.frozen_preds.npz",
+      "sealed_pred_sha256": "d1a8c9f7c3dacdc7e0f2503f1c0c0614b2b8f5f69ba2270d71dd96416aa6fae7",
+      "adapter_metadata": {
+        "sequence": "Wheel-float01",
+        "t_origin_unix_s": 1732437676.902997,
+        "duration_s": 122.80000000000001,
+        "n_5hz_releases": 615,
+        "wheel_source": "M3DGR /odom odom_lin[:,0] integrated over actual odom_t (20 Hz -> 5 Hz causal latest poll)",
+        "imu_channels": {
+          "camera": {
+            "channel_index": 0,
+            "forward_unit_axis": [
+              0.04287356401925391,
+              0.023548883729155812,
+              0.9988029373121596
+            ],
+            "unit_scale_to_mm_s2": 1000.0,
+            "applied_static_bias_mm_s2": -20.786797980435175,
+            "n_samples": 24649,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": -4.410493,
+            "ros_delivery_age_ms_p95": 6.142427999999993,
+            "ros_delivery_age_ms_max": 9.451692
+          },
+          "avia": {
+            "channel_index": 1,
+            "forward_unit_axis": [
+              0.9993545288974616,
+              0.008416418213488416,
+              -0.0349240529805503
+            ],
+            "unit_scale_to_mm_s2": 1000.0,
+            "applied_static_bias_mm_s2": -131.05864040463877,
+            "n_samples": 25074,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 57.512761499999996,
+            "ros_delivery_age_ms_p95": 101.42270189999999,
+            "ros_delivery_age_ms_max": 119.842282
+          },
+          "mid360": {
+            "channel_index": 2,
+            "forward_unit_axis": [
+              0.8672745107442437,
+              0.048127551680663704,
+              0.495498397356195
+            ],
+            "unit_scale_to_mm_s2": 9806.65,
+            "applied_static_bias_mm_s2": 290.4070133491142,
+            "n_samples": 24656,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 0.061706,
+            "ros_delivery_age_ms_p95": 0.13265,
+            "ros_delivery_age_ms_max": 0.814539
+          }
+        },
+        "unavailable_external_guard_fields": {
+          "pi_boot_token_and_esp_boot_token": "Not present in single-host ROS bag; fixed nominal session tokens passed (BOOT_MISMATCH not exercised).",
+          "clock_shift_probe_envelope": "No external UDP/NTP clock-shift probes in ROS bag; shift_interval_ms=(0.0, 0.0) passed (CLOCK_SHIFT >15 ms not externally exercised; audited in Exp-5).",
+          "live_ingress_watermark": "Offline ROS bag playback; ingress_watermark_ns set equal to causal cutoff_ns."
+        },
+        "exercised_external_guard_contracts": [
+          "CUTOFF_INVALID",
+          "WHEEL_INVALID",
+          "GAP_FRESH_CHANNELS",
+          "GAP_SEQ_HOLE",
+          "BACKLOG_SLOW_FRACTION",
+          "BACKLOG_HARD_AGE",
+          "LAG_CONSENSUS_LOW",
+          "TWO_CH_DISAGREE_LAG",
+          "TWO_CH_DISAGREE_DIRECT"
+        ]
+      },
+      "guard_diagnostics": {
+        "PG_WIF_FP_Guard": {
+          "n_ticks": 615,
+          "active_ticks": 56,
+          "armed_ticks": 1,
+          "passive_latched_ticks": 558,
+          "active_fraction": 0.0910569105691057,
+          "fallback_to_wheel_fraction": 0.9089430894308943,
+          "tripped_ticks": 8,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 5,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_Strict": {
+          "n_ticks": 615,
+          "active_ticks": 35,
+          "armed_ticks": 1,
+          "passive_latched_ticks": 579,
+          "active_fraction": 0.056910569105691054,
+          "fallback_to_wheel_fraction": 0.943089430894309,
+          "tripped_ticks": 128,
+          "reason_bit_counts": {
+            "BACKLOG_SLOW_FRACTION": 121,
+            "TWO_CH_DISAGREE_DIRECT": 5,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "OE_WIF_FP_Guard": {
+          "n_ticks": 615,
+          "active_ticks": 56,
+          "armed_ticks": 1,
+          "passive_latched_ticks": 558,
+          "active_fraction": 0.0910569105691057,
+          "fallback_to_wheel_fraction": 0.9089430894308943,
+          "tripped_ticks": 8,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 5,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_PreArmed": {
+          "n_ticks": 615,
+          "active_ticks": 56,
+          "armed_ticks": 1,
+          "passive_latched_ticks": 558,
+          "active_fraction": 0.0910569105691057,
+          "fallback_to_wheel_fraction": 0.9089430894308943,
+          "tripped_ticks": 8,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 5,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_Strict_PreArmed": {
+          "n_ticks": 615,
+          "active_ticks": 35,
+          "armed_ticks": 1,
+          "passive_latched_ticks": 579,
+          "active_fraction": 0.056910569105691054,
+          "fallback_to_wheel_fraction": 0.943089430894309,
+          "tripped_ticks": 128,
+          "reason_bit_counts": {
+            "BACKLOG_SLOW_FRACTION": 121,
+            "TWO_CH_DISAGREE_DIRECT": 5,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        }
+      },
+      "sensor_only_correction_summary": {
+        "Wheel_Only": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard": {
+          "max_abs_cum_corr_mm": 63.13334228514623,
+          "final_cum_corr_mm": 63.13334228514577,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_Strict": {
+          "max_abs_cum_corr_mm": 37.04163573331425,
+          "final_cum_corr_mm": 37.04163573331243,
+          "nan_count": 0
+        },
+        "PG_WIF_Ungated": {
+          "max_abs_cum_corr_mm": 221496.54931604426,
+          "final_cum_corr_mm": 221496.54931604426,
+          "nan_count": 0
+        },
+        "OE_WIF_FP_Guard": {
+          "max_abs_cum_corr_mm": 31.731828446614145,
+          "final_cum_corr_mm": 26.372183796676836,
+          "nan_count": 0
+        },
+        "OE_WIF_Ungated": {
+          "max_abs_cum_corr_mm": 820.6386377298295,
+          "final_cum_corr_mm": 813.7147030950837,
+          "nan_count": 0
+        },
+        "ESKF_ZUPT_NoTilt": {
+          "max_abs_cum_corr_mm": 77214.71723119872,
+          "final_cum_corr_mm": 74653.45145393125,
+          "nan_count": 0
+        },
+        "FDI_Bridge_NoTilt": {
+          "max_abs_cum_corr_mm": 31567.509337085252,
+          "final_cum_corr_mm": 31181.557084130847,
+          "nan_count": 0
+        },
+        "CF_DZ_NoTilt": {
+          "max_abs_cum_corr_mm": 65334.52789673081,
+          "final_cum_corr_mm": 65040.7395115016,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_PreArmed": {
+          "max_abs_cum_corr_mm": 63.13334228514623,
+          "final_cum_corr_mm": 63.13334228514577,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_Strict_PreArmed": {
+          "max_abs_cum_corr_mm": 37.04163573331425,
+          "final_cum_corr_mm": 37.04163573331243,
+          "nan_count": 0
+        }
+      }
+    },
+    "Wheel-float02": {
+      "role": "indoor_wheel_float_cross_platform_replay",
+      "sensor_npz_sha256": "b8d6338b8bcd3afe79f5ab4fdee31e553334b60e5e502efa3c62a4481c924f43",
+      "sealed_pred_npz": "Wheel-float02.frozen_preds.npz",
+      "sealed_pred_sha256": "320a1d0317104d5573ea33505fb71491e3d046e1967626fbc63e4c869aba4ddd",
+      "adapter_metadata": {
+        "sequence": "Wheel-float02",
+        "t_origin_unix_s": 1732437854.502419,
+        "duration_s": 149.4,
+        "n_5hz_releases": 748,
+        "wheel_source": "M3DGR /odom odom_lin[:,0] integrated over actual odom_t (20 Hz -> 5 Hz causal latest poll)",
+        "imu_channels": {
+          "camera": {
+            "channel_index": 0,
+            "forward_unit_axis": [
+              0.04287356401925391,
+              0.023548883729155812,
+              0.9988029373121596
+            ],
+            "unit_scale_to_mm_s2": 1000.0,
+            "applied_static_bias_mm_s2": -20.786797980435175,
+            "n_samples": 29969,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 0.395044,
+            "ros_delivery_age_ms_p95": 4.361071199999998,
+            "ros_delivery_age_ms_max": 6.820653
+          },
+          "avia": {
+            "channel_index": 1,
+            "forward_unit_axis": [
+              0.9993545288974616,
+              0.008416418213488416,
+              -0.0349240529805503
+            ],
+            "unit_scale_to_mm_s2": 1000.0,
+            "applied_static_bias_mm_s2": -131.05864040463877,
+            "n_samples": 30455,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 61.630795,
+            "ros_delivery_age_ms_p95": 104.84320849999999,
+            "ros_delivery_age_ms_max": 134.604492
+          },
+          "mid360": {
+            "channel_index": 2,
+            "forward_unit_axis": [
+              0.8672745107442437,
+              0.048127551680663704,
+              0.495498397356195
+            ],
+            "unit_scale_to_mm_s2": 9806.65,
+            "applied_static_bias_mm_s2": 290.4070133491142,
+            "n_samples": 29976,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 0.060724,
+            "ros_delivery_age_ms_p95": 0.135997,
+            "ros_delivery_age_ms_max": 1.213843
+          }
+        },
+        "unavailable_external_guard_fields": {
+          "pi_boot_token_and_esp_boot_token": "Not present in single-host ROS bag; fixed nominal session tokens passed (BOOT_MISMATCH not exercised).",
+          "clock_shift_probe_envelope": "No external UDP/NTP clock-shift probes in ROS bag; shift_interval_ms=(0.0, 0.0) passed (CLOCK_SHIFT >15 ms not externally exercised; audited in Exp-5).",
+          "live_ingress_watermark": "Offline ROS bag playback; ingress_watermark_ns set equal to causal cutoff_ns."
+        },
+        "exercised_external_guard_contracts": [
+          "CUTOFF_INVALID",
+          "WHEEL_INVALID",
+          "GAP_FRESH_CHANNELS",
+          "GAP_SEQ_HOLE",
+          "BACKLOG_SLOW_FRACTION",
+          "BACKLOG_HARD_AGE",
+          "LAG_CONSENSUS_LOW",
+          "TWO_CH_DISAGREE_LAG",
+          "TWO_CH_DISAGREE_DIRECT"
+        ]
+      },
+      "guard_diagnostics": {
+        "PG_WIF_FP_Guard": {
+          "n_ticks": 748,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 748,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 88,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 85,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_Strict": {
+          "n_ticks": 748,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 748,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 642,
+          "reason_bit_counts": {
+            "BACKLOG_SLOW_FRACTION": 624,
+            "TWO_CH_DISAGREE_DIRECT": 85,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "OE_WIF_FP_Guard": {
+          "n_ticks": 748,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 748,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 88,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 85,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_PreArmed": {
+          "n_ticks": 748,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 748,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 88,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 85,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_Strict_PreArmed": {
+          "n_ticks": 748,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 748,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 642,
+          "reason_bit_counts": {
+            "BACKLOG_SLOW_FRACTION": 624,
+            "TWO_CH_DISAGREE_DIRECT": 85,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        }
+      },
+      "sensor_only_correction_summary": {
+        "Wheel_Only": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_Strict": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_Ungated": {
+          "max_abs_cum_corr_mm": 179097.65006178137,
+          "final_cum_corr_mm": 178876.1560112293,
+          "nan_count": 0
+        },
+        "OE_WIF_FP_Guard": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "OE_WIF_Ungated": {
+          "max_abs_cum_corr_mm": 660.5400367344773,
+          "final_cum_corr_mm": 644.3026222654444,
+          "nan_count": 0
+        },
+        "ESKF_ZUPT_NoTilt": {
+          "max_abs_cum_corr_mm": 65175.68490251554,
+          "final_cum_corr_mm": 61715.40089883831,
+          "nan_count": 0
+        },
+        "FDI_Bridge_NoTilt": {
+          "max_abs_cum_corr_mm": 30603.84534208018,
+          "final_cum_corr_mm": 29503.60820253184,
+          "nan_count": 0
+        },
+        "CF_DZ_NoTilt": {
+          "max_abs_cum_corr_mm": 67293.12191407023,
+          "final_cum_corr_mm": 65733.1404581479,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_PreArmed": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_Strict_PreArmed": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        }
+      }
+    },
+    "Sha-turn01": {
+      "role": "indoor_sharp_turn_cross_condition",
+      "sensor_npz_sha256": "63ae6abd9f1394b93974afc8f380dd47c6f47438ea07e1130640a5f44518013d",
+      "sealed_pred_npz": "Sha-turn01.frozen_preds.npz",
+      "sealed_pred_sha256": "a7155a660fbc93412b3803db6416f0e370f395b61ca61aa08c77ae8e1c51e9c1",
+      "adapter_metadata": {
+        "sequence": "Sha-turn01",
+        "t_origin_unix_s": 1732438095.4065723,
+        "duration_s": 138.4,
+        "n_5hz_releases": 693,
+        "wheel_source": "M3DGR /odom odom_lin[:,0] integrated over actual odom_t (20 Hz -> 5 Hz causal latest poll)",
+        "imu_channels": {
+          "camera": {
+            "channel_index": 0,
+            "forward_unit_axis": [
+              0.04287356401925391,
+              0.023548883729155812,
+              0.9988029373121596
+            ],
+            "unit_scale_to_mm_s2": 1000.0,
+            "applied_static_bias_mm_s2": -20.786797980435175,
+            "n_samples": 27787,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 0.431868,
+            "ros_delivery_age_ms_p95": 3.1288523999999964,
+            "ros_delivery_age_ms_max": 6.904694
+          },
+          "avia": {
+            "channel_index": 1,
+            "forward_unit_axis": [
+              0.9993545288974616,
+              0.008416418213488416,
+              -0.0349240529805503
+            ],
+            "unit_scale_to_mm_s2": 1000.0,
+            "applied_static_bias_mm_s2": -131.05864040463877,
+            "n_samples": 28261,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 64.833128,
+            "ros_delivery_age_ms_p95": 108.68170599999999,
+            "ros_delivery_age_ms_max": 127.40894
+          },
+          "mid360": {
+            "channel_index": 2,
+            "forward_unit_axis": [
+              0.8672745107442437,
+              0.048127551680663704,
+              0.495498397356195
+            ],
+            "unit_scale_to_mm_s2": 9806.65,
+            "applied_static_bias_mm_s2": 290.4070133491142,
+            "n_samples": 27792,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 0.058795,
+            "ros_delivery_age_ms_p95": 0.13413629999999996,
+            "ros_delivery_age_ms_max": 1.951987
+          }
+        },
+        "unavailable_external_guard_fields": {
+          "pi_boot_token_and_esp_boot_token": "Not present in single-host ROS bag; fixed nominal session tokens passed (BOOT_MISMATCH not exercised).",
+          "clock_shift_probe_envelope": "No external UDP/NTP clock-shift probes in ROS bag; shift_interval_ms=(0.0, 0.0) passed (CLOCK_SHIFT >15 ms not externally exercised; audited in Exp-5).",
+          "live_ingress_watermark": "Offline ROS bag playback; ingress_watermark_ns set equal to causal cutoff_ns."
+        },
+        "exercised_external_guard_contracts": [
+          "CUTOFF_INVALID",
+          "WHEEL_INVALID",
+          "GAP_FRESH_CHANNELS",
+          "GAP_SEQ_HOLE",
+          "BACKLOG_SLOW_FRACTION",
+          "BACKLOG_HARD_AGE",
+          "LAG_CONSENSUS_LOW",
+          "TWO_CH_DISAGREE_LAG",
+          "TWO_CH_DISAGREE_DIRECT"
+        ]
+      },
+      "guard_diagnostics": {
+        "PG_WIF_FP_Guard": {
+          "n_ticks": 693,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 693,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 148,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 145,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_Strict": {
+          "n_ticks": 693,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 693,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 693,
+          "reason_bit_counts": {
+            "BACKLOG_SLOW_FRACTION": 692,
+            "TWO_CH_DISAGREE_DIRECT": 145,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "OE_WIF_FP_Guard": {
+          "n_ticks": 693,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 693,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 148,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 145,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_PreArmed": {
+          "n_ticks": 693,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 693,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 148,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 145,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_Strict_PreArmed": {
+          "n_ticks": 693,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 693,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 693,
+          "reason_bit_counts": {
+            "BACKLOG_SLOW_FRACTION": 692,
+            "TWO_CH_DISAGREE_DIRECT": 145,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        }
+      },
+      "sensor_only_correction_summary": {
+        "Wheel_Only": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_Strict": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_Ungated": {
+          "max_abs_cum_corr_mm": 72448.61033296665,
+          "final_cum_corr_mm": 72448.61033296665,
+          "nan_count": 0
+        },
+        "OE_WIF_FP_Guard": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "OE_WIF_Ungated": {
+          "max_abs_cum_corr_mm": 400.9341882280787,
+          "final_cum_corr_mm": 391.15614670752984,
+          "nan_count": 0
+        },
+        "ESKF_ZUPT_NoTilt": {
+          "max_abs_cum_corr_mm": 15267.23575261472,
+          "final_cum_corr_mm": 8325.302903195654,
+          "nan_count": 0
+        },
+        "FDI_Bridge_NoTilt": {
+          "max_abs_cum_corr_mm": 9617.88801113647,
+          "final_cum_corr_mm": 8828.253398022884,
+          "nan_count": 0
+        },
+        "CF_DZ_NoTilt": {
+          "max_abs_cum_corr_mm": 13438.813009184763,
+          "final_cum_corr_mm": 12952.362389892049,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_PreArmed": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_Strict_PreArmed": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        }
+      }
+    },
+    "Sha-turn02": {
+      "role": "indoor_sharp_turn_cross_condition",
+      "sensor_npz_sha256": "06e0b3dac105eef24138d79b073b422e78045754d1d79330b7a8dd5b4541c156",
+      "sealed_pred_npz": "Sha-turn02.frozen_preds.npz",
+      "sealed_pred_sha256": "59292869ec35c7b2b2f5800293bfb4dbae4a5d340241cc356d1933983b4cdb36",
+      "adapter_metadata": {
+        "sequence": "Sha-turn02",
+        "t_origin_unix_s": 1732438291.6105905,
+        "duration_s": 100.0,
+        "n_5hz_releases": 501,
+        "wheel_source": "M3DGR /odom odom_lin[:,0] integrated over actual odom_t (20 Hz -> 5 Hz causal latest poll)",
+        "imu_channels": {
+          "camera": {
+            "channel_index": 0,
+            "forward_unit_axis": [
+              0.04287356401925391,
+              0.023548883729155812,
+              0.9988029373121596
+            ],
+            "unit_scale_to_mm_s2": 1000.0,
+            "applied_static_bias_mm_s2": -20.786797980435175,
+            "n_samples": 20093,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 0.45404999999999995,
+            "ros_delivery_age_ms_p95": 7.425692799999941,
+            "ros_delivery_age_ms_max": 13.470597999999999
+          },
+          "avia": {
+            "channel_index": 1,
+            "forward_unit_axis": [
+              0.9993545288974616,
+              0.008416418213488416,
+              -0.0349240529805503
+            ],
+            "unit_scale_to_mm_s2": 1000.0,
+            "applied_static_bias_mm_s2": -131.05864040463877,
+            "n_samples": 20432,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 68.01197049999999,
+            "ros_delivery_age_ms_p95": 111.56586775,
+            "ros_delivery_age_ms_max": 121.260584
+          },
+          "mid360": {
+            "channel_index": 2,
+            "forward_unit_axis": [
+              0.8672745107442437,
+              0.048127551680663704,
+              0.495498397356195
+            ],
+            "unit_scale_to_mm_s2": 9806.65,
+            "applied_static_bias_mm_s2": 290.4070133491142,
+            "n_samples": 20096,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 0.062169999999999996,
+            "ros_delivery_age_ms_p95": 0.14236074999999998,
+            "ros_delivery_age_ms_max": 1.1117409999999999
+          }
+        },
+        "unavailable_external_guard_fields": {
+          "pi_boot_token_and_esp_boot_token": "Not present in single-host ROS bag; fixed nominal session tokens passed (BOOT_MISMATCH not exercised).",
+          "clock_shift_probe_envelope": "No external UDP/NTP clock-shift probes in ROS bag; shift_interval_ms=(0.0, 0.0) passed (CLOCK_SHIFT >15 ms not externally exercised; audited in Exp-5).",
+          "live_ingress_watermark": "Offline ROS bag playback; ingress_watermark_ns set equal to causal cutoff_ns."
+        },
+        "exercised_external_guard_contracts": [
+          "CUTOFF_INVALID",
+          "WHEEL_INVALID",
+          "GAP_FRESH_CHANNELS",
+          "GAP_SEQ_HOLE",
+          "BACKLOG_SLOW_FRACTION",
+          "BACKLOG_HARD_AGE",
+          "LAG_CONSENSUS_LOW",
+          "TWO_CH_DISAGREE_LAG",
+          "TWO_CH_DISAGREE_DIRECT"
+        ]
+      },
+      "guard_diagnostics": {
+        "PG_WIF_FP_Guard": {
+          "n_ticks": 501,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 501,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 116,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 113,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_Strict": {
+          "n_ticks": 501,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 501,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 500,
+          "reason_bit_counts": {
+            "BACKLOG_SLOW_FRACTION": 500,
+            "TWO_CH_DISAGREE_DIRECT": 113,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "OE_WIF_FP_Guard": {
+          "n_ticks": 501,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 501,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 116,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 113,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_PreArmed": {
+          "n_ticks": 501,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 501,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 116,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 113,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_Strict_PreArmed": {
+          "n_ticks": 501,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 501,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 500,
+          "reason_bit_counts": {
+            "BACKLOG_SLOW_FRACTION": 500,
+            "TWO_CH_DISAGREE_DIRECT": 113,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        }
+      },
+      "sensor_only_correction_summary": {
+        "Wheel_Only": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_Strict": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_Ungated": {
+          "max_abs_cum_corr_mm": 47173.513123277786,
+          "final_cum_corr_mm": 47173.513123277786,
+          "nan_count": 0
+        },
+        "OE_WIF_FP_Guard": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "OE_WIF_Ungated": {
+          "max_abs_cum_corr_mm": 99.36653570747148,
+          "final_cum_corr_mm": 64.43838594207773,
+          "nan_count": 0
+        },
+        "ESKF_ZUPT_NoTilt": {
+          "max_abs_cum_corr_mm": 10609.625347974568,
+          "final_cum_corr_mm": 7532.3093296970255,
+          "nan_count": 0
+        },
+        "FDI_Bridge_NoTilt": {
+          "max_abs_cum_corr_mm": 5382.471039946991,
+          "final_cum_corr_mm": 5370.014103768452,
+          "nan_count": 0
+        },
+        "CF_DZ_NoTilt": {
+          "max_abs_cum_corr_mm": 8709.96499896377,
+          "final_cum_corr_mm": 8637.332805333099,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_PreArmed": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_Strict_PreArmed": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        }
+      }
+    },
+    "Varying-illu02": {
+      "role": "indoor_normal_driving_reserved",
+      "sensor_npz_sha256": "086c3593a030e488c3b0ba533fbcc5c79298d0a93da4c0d6cf8f035f5ef1a31e",
+      "sealed_pred_npz": "Varying-illu02.frozen_preds.npz",
+      "sealed_pred_sha256": "a0c9c8cc951a9a97778ab8b86c1070e33ea4fcd305b35a2244962472729ee4f2",
+      "adapter_metadata": {
+        "sequence": "Varying-illu02",
+        "t_origin_unix_s": 1732438713.6439312,
+        "duration_s": 146.0,
+        "n_5hz_releases": 731,
+        "wheel_source": "M3DGR /odom odom_lin[:,0] integrated over actual odom_t (20 Hz -> 5 Hz causal latest poll)",
+        "imu_channels": {
+          "camera": {
+            "channel_index": 0,
+            "forward_unit_axis": [
+              0.04287356401925391,
+              0.023548883729155812,
+              0.9988029373121596
+            ],
+            "unit_scale_to_mm_s2": 1000.0,
+            "applied_static_bias_mm_s2": -20.786797980435175,
+            "n_samples": 29296,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 0.4020865,
+            "ros_delivery_age_ms_p95": 4.61147875,
+            "ros_delivery_age_ms_max": 11.368165999999999
+          },
+          "avia": {
+            "channel_index": 1,
+            "forward_unit_axis": [
+              0.9993545288974616,
+              0.008416418213488416,
+              -0.0349240529805503
+            ],
+            "unit_scale_to_mm_s2": 1000.0,
+            "applied_static_bias_mm_s2": -131.05864040463877,
+            "n_samples": 29778,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 75.10235349999999,
+            "ros_delivery_age_ms_p95": 119.14022384999998,
+            "ros_delivery_age_ms_max": 136.84488299999998
+          },
+          "mid360": {
+            "channel_index": 2,
+            "forward_unit_axis": [
+              0.8672745107442437,
+              0.048127551680663704,
+              0.495498397356195
+            ],
+            "unit_scale_to_mm_s2": 9806.65,
+            "applied_static_bias_mm_s2": 290.4070133491142,
+            "n_samples": 29300,
+            "nonmonotonic_header_fixes": 0,
+            "nonmonotonic_record_fixes": 0,
+            "ros_seq_holes": 0,
+            "ros_delivery_age_ms_p50": 0.0621085,
+            "ros_delivery_age_ms_p95": 0.13710329999999998,
+            "ros_delivery_age_ms_max": 0.648068
+          }
+        },
+        "unavailable_external_guard_fields": {
+          "pi_boot_token_and_esp_boot_token": "Not present in single-host ROS bag; fixed nominal session tokens passed (BOOT_MISMATCH not exercised).",
+          "clock_shift_probe_envelope": "No external UDP/NTP clock-shift probes in ROS bag; shift_interval_ms=(0.0, 0.0) passed (CLOCK_SHIFT >15 ms not externally exercised; audited in Exp-5).",
+          "live_ingress_watermark": "Offline ROS bag playback; ingress_watermark_ns set equal to causal cutoff_ns."
+        },
+        "exercised_external_guard_contracts": [
+          "CUTOFF_INVALID",
+          "WHEEL_INVALID",
+          "GAP_FRESH_CHANNELS",
+          "GAP_SEQ_HOLE",
+          "BACKLOG_SLOW_FRACTION",
+          "BACKLOG_HARD_AGE",
+          "LAG_CONSENSUS_LOW",
+          "TWO_CH_DISAGREE_LAG",
+          "TWO_CH_DISAGREE_DIRECT"
+        ]
+      },
+      "guard_diagnostics": {
+        "PG_WIF_FP_Guard": {
+          "n_ticks": 731,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 731,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 19,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 16,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_Strict": {
+          "n_ticks": 731,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 731,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 731,
+          "reason_bit_counts": {
+            "BACKLOG_SLOW_FRACTION": 731,
+            "TWO_CH_DISAGREE_DIRECT": 16,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "OE_WIF_FP_Guard": {
+          "n_ticks": 731,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 731,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 19,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 16,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_PreArmed": {
+          "n_ticks": 731,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 731,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 19,
+          "reason_bit_counts": {
+            "TWO_CH_DISAGREE_DIRECT": 16,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        },
+        "PG_WIF_FP_Guard_Strict_PreArmed": {
+          "n_ticks": 731,
+          "active_ticks": 0,
+          "armed_ticks": 0,
+          "passive_latched_ticks": 731,
+          "active_fraction": 0.0,
+          "fallback_to_wheel_fraction": 1.0,
+          "tripped_ticks": 731,
+          "reason_bit_counts": {
+            "BACKLOG_SLOW_FRACTION": 731,
+            "TWO_CH_DISAGREE_DIRECT": 16,
+            "LAG_CONSENSUS_LOW": 3
+          }
+        }
+      },
+      "sensor_only_correction_summary": {
+        "Wheel_Only": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_Strict": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_Ungated": {
+          "max_abs_cum_corr_mm": 20962.286726947543,
+          "final_cum_corr_mm": 20904.52607882443,
+          "nan_count": 0
+        },
+        "OE_WIF_FP_Guard": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "OE_WIF_Ungated": {
+          "max_abs_cum_corr_mm": 149.5399389914819,
+          "final_cum_corr_mm": 136.78816168357298,
+          "nan_count": 0
+        },
+        "ESKF_ZUPT_NoTilt": {
+          "max_abs_cum_corr_mm": 4363.006931257507,
+          "final_cum_corr_mm": 3677.66945932628,
+          "nan_count": 0
+        },
+        "FDI_Bridge_NoTilt": {
+          "max_abs_cum_corr_mm": 4867.441920850586,
+          "final_cum_corr_mm": 4286.1835028157075,
+          "nan_count": 0
+        },
+        "CF_DZ_NoTilt": {
+          "max_abs_cum_corr_mm": 8765.550049418453,
+          "final_cum_corr_mm": 8200.106735764748,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_PreArmed": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        },
+        "PG_WIF_FP_Guard_Strict_PreArmed": {
+          "max_abs_cum_corr_mm": 0.0,
+          "final_cum_corr_mm": 0.0,
+          "nan_count": 0
+        }
+      }
+    }
+  }
+}
